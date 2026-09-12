@@ -1,0 +1,470 @@
+{
+  "assets/gif/actionGifSM.gif": {
+    "poster": "assets/previews/actionGifSM-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 3600
+  },
+  "assets/gif/allPaths.gif": {
+    "poster": "assets/previews/allPaths-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 4600
+  },
+  "assets/gif/assemblyGifJet.gif": {
+    "poster": "assets/previews/assemblyGifJet-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 6000
+  },
+  "assets/gif/BrokenIce.gif": {
+    "poster": "assets/previews/BrokenIce-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 3000
+  },
+  "assets/gif/cenitalTool.gif": {
+    "poster": "assets/previews/cenitalTool-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 4800
+  },
+  "assets/gif/CH_Badup.gif": {
+    "poster": "assets/previews/CH_Badup-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2090
+  },
+  "assets/gif/CH_Dead.gif": {
+    "poster": "assets/previews/CH_Dead-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 1850
+  },
+  "assets/gif/CH_Enemies.gif": {
+    "poster": "assets/previews/CH_Enemies-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 2210,
+    "preview": "assets/previews/CH_Enemies-preview.webp"
+  },
+  "assets/gif/CH_Power.gif": {
+    "poster": "assets/previews/CH_Power-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 3880
+  },
+  "assets/gif/CM_generation_modes.gif": {
+    "poster": "assets/previews/CM_generation_modes-poster.webp",
+    "width": 640,
+    "height": 360,
+    "durationMs": 4000
+  },
+  "assets/gif/CM_npc_routing.gif": {
+    "poster": "assets/previews/CM_npc_routing-poster.webp",
+    "width": 640,
+    "height": 360,
+    "durationMs": 3000
+  },
+  "assets/gif/CM_pyscomantis_reference.gif": {
+    "poster": "assets/previews/CM_pyscomantis_reference-poster.webp",
+    "width": 640,
+    "height": 360,
+    "durationMs": 4000
+  },
+  "assets/gif/CM_shared_seed.gif": {
+    "poster": "assets/previews/CM_shared_seed-poster.webp",
+    "width": 640,
+    "height": 360,
+    "durationMs": 6000,
+    "preview": "assets/previews/CM_shared_seed-preview.webp"
+  },
+  "assets/gif/CM_supply_demand.gif": {
+    "poster": "assets/previews/CM_supply_demand-poster.webp",
+    "width": 640,
+    "height": 360,
+    "durationMs": 4000
+  },
+  "assets/gif/COM_Enemies.gif": {
+    "poster": "assets/previews/COM_Enemies-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 3270
+  },
+  "assets/gif/COM_Map.gif": {
+    "poster": "assets/previews/COM_Map-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 1730
+  },
+  "assets/gif/COM_Spell.gif": {
+    "poster": "assets/previews/COM_Spell-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 1550,
+    "preview": "assets/previews/COM_Spell-preview.webp"
+  },
+  "assets/gif/COM_Unlock.gif": {
+    "poster": "assets/previews/COM_Unlock-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2670
+  },
+  "assets/gif/combatGif.gif": {
+    "poster": "assets/previews/combatGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 3500
+  },
+  "assets/gif/combatSystem.gif": {
+    "poster": "assets/previews/combatSystem-poster.webp",
+    "width": 720,
+    "height": 404,
+    "durationMs": 3770,
+    "preview": "assets/previews/combatSystem-preview.webp"
+  },
+  "assets/gif/consoleGif.gif": {
+    "poster": "assets/previews/consoleGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 4200
+  },
+  "assets/gif/defenseNohmen.gif": {
+    "poster": "assets/previews/defenseNohmen-poster.webp",
+    "width": 800,
+    "height": 449,
+    "durationMs": 2530
+  },
+  "assets/gif/dismember.gif": {
+    "poster": "assets/previews/dismember-poster.webp",
+    "width": 800,
+    "height": 449,
+    "durationMs": 2600
+  },
+  "assets/gif/dockingMoonCresta.gif": {
+    "poster": "assets/previews/dockingMoonCresta-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 6800
+  },
+  "assets/gif/Enemy.gif": {
+    "poster": "assets/previews/Enemy-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 3700
+  },
+  "assets/gif/feedBack.gif": {
+    "poster": "assets/previews/feedBack-poster.webp",
+    "width": 800,
+    "height": 449,
+    "durationMs": 7270
+  },
+  "assets/gif/fuelingGif.gif": {
+    "poster": "assets/previews/fuelingGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 8000
+  },
+  "assets/gif/IAE_E1.gif": {
+    "poster": "assets/previews/IAE_E1-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 3510,
+    "preview": "assets/previews/IAE_E1-preview.webp"
+  },
+  "assets/gif/IAE_E2.gif": {
+    "poster": "assets/previews/IAE_E2-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2700
+  },
+  "assets/gif/IAE_E3.gif": {
+    "poster": "assets/previews/IAE_E3-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 5250
+  },
+  "assets/gif/JIM_Guard.gif": {
+    "poster": "assets/previews/JIM_Guard-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 3640
+  },
+  "assets/gif/JIM_Persp.gif": {
+    "poster": "assets/previews/JIM_Persp-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 3270,
+    "preview": "assets/previews/JIM_Persp-preview.webp"
+  },
+  "assets/gif/JIM_Shelf.gif": {
+    "poster": "assets/previews/JIM_Shelf-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2390
+  },
+  "assets/gif/JIM_Slip.gif": {
+    "poster": "assets/previews/JIM_Slip-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 1700
+  },
+  "assets/gif/logingif.gif": {
+    "poster": "assets/previews/logingif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 3500,
+    "preview": "assets/previews/logingif-preview.webp"
+  },
+  "assets/gif/mapGeneration.gif": {
+    "poster": "assets/previews/mapGeneration-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 4560,
+    "preview": "assets/previews/mapGeneration-preview.webp"
+  },
+  "assets/gif/mentat_city_android.gif": {
+    "poster": "assets/previews/mentat_city_android-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2130
+  },
+  "assets/gif/mentat_editor.gif": {
+    "poster": "assets/previews/mentat_editor-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 4370,
+    "preview": "assets/previews/mentat_editor-preview.webp"
+  },
+  "assets/gif/mentat_renderers.gif": {
+    "poster": "assets/previews/mentat_renderers-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 7530
+  },
+  "assets/gif/mentat_streaming.gif": {
+    "poster": "assets/previews/mentat_streaming-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2600
+  },
+  "assets/gif/menuJetpac.gif": {
+    "poster": "assets/previews/menuJetpac-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5000,
+    "preview": "assets/previews/menuJetpac-preview.webp"
+  },
+  "assets/gif/menuMoonCresta.gif": {
+    "poster": "assets/previews/menuMoonCresta-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5000,
+    "preview": "assets/previews/menuMoonCresta-preview.webp"
+  },
+  "assets/gif/moleHillGifSM.gif": {
+    "poster": "assets/previews/moleHillGifSM-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 4950,
+    "preview": "assets/previews/moleHillGifSM-preview.webp"
+  },
+  "assets/gif/MovieNinja_catalog.gif": {
+    "poster": "assets/previews/MovieNinja_catalog-poster.webp",
+    "width": 720,
+    "height": 404,
+    "durationMs": 1600,
+    "preview": "assets/previews/MovieNinja_catalog-preview.webp"
+  },
+  "assets/gif/MovieNinja_game.gif": {
+    "poster": "assets/previews/MovieNinja_game-poster.webp",
+    "width": 800,
+    "height": 449,
+    "durationMs": 3230
+  },
+  "assets/gif/MovieNinja_library.gif": {
+    "poster": "assets/previews/MovieNinja_library-poster.webp",
+    "width": 800,
+    "height": 449,
+    "durationMs": 5500
+  },
+  "assets/gif/multiGif.gif": {
+    "poster": "assets/previews/multiGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 7600
+  },
+  "assets/gif/multiJetpacGif.gif": {
+    "poster": "assets/previews/multiJetpacGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5300
+  },
+  "assets/gif/PathGif.gif": {
+    "poster": "assets/previews/PathGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 6000,
+    "preview": "assets/previews/PathGif-preview.webp"
+  },
+  "assets/gif/PowerUpGif.gif": {
+    "poster": "assets/previews/PowerUpGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 3600
+  },
+  "assets/gif/RD_Boss.gif": {
+    "poster": "assets/previews/RD_Boss-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2120
+  },
+  "assets/gif/RD_enemies.gif": {
+    "poster": "assets/previews/RD_enemies-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 3910,
+    "preview": "assets/previews/RD_enemies-preview.webp"
+  },
+  "assets/gif/RD_Mobile.gif": {
+    "poster": "assets/previews/RD_Mobile-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 3120
+  },
+  "assets/gif/RD_PU.gif": {
+    "poster": "assets/previews/RD_PU-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 3420
+  },
+  "assets/gif/RD_Ships.gif": {
+    "poster": "assets/previews/RD_Ships-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2940
+  },
+  "assets/gif/recordMoonCresta.gif": {
+    "poster": "assets/previews/recordMoonCresta-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 7100
+  },
+  "assets/gif/registerGif.gif": {
+    "poster": "assets/previews/registerGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 8100
+  },
+  "assets/gif/roundsGifCG.gif": {
+    "poster": "assets/previews/roundsGifCG-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 8750
+  },
+  "assets/gif/saveGif.gif": {
+    "poster": "assets/previews/saveGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5000
+  },
+  "assets/gif/scoresGif.gif": {
+    "poster": "assets/previews/scoresGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5400
+  },
+  "assets/gif/shootGif.gif": {
+    "poster": "assets/previews/shootGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 4000
+  },
+  "assets/gif/shootingMC.gif": {
+    "poster": "assets/previews/shootingMC-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5000
+  },
+  "assets/gif/shovelGifTLOA.gif": {
+    "poster": "assets/previews/shovelGifTLOA-poster.webp",
+    "width": 600,
+    "height": 303,
+    "durationMs": 6000,
+    "preview": "assets/previews/shovelGifTLOA-preview.webp"
+  },
+  "assets/gif/singleGif.gif": {
+    "poster": "assets/previews/singleGif-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 7100
+  },
+  "assets/gif/sonarGifTLOA.gif": {
+    "poster": "assets/previews/sonarGifTLOA-poster.webp",
+    "width": 600,
+    "height": 303,
+    "durationMs": 3350
+  },
+  "assets/gif/SudokuGif.gif": {
+    "poster": "assets/previews/SudokuGif-poster.webp",
+    "width": 600,
+    "height": 303,
+    "durationMs": 4950
+  },
+  "assets/gif/tileMovement.gif": {
+    "poster": "assets/previews/tileMovement-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 5310
+  },
+  "assets/gif/tutoGifSM.gif": {
+    "poster": "assets/previews/tutoGifSM-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 4250
+  },
+  "assets/gif/tutorialGifCG.gif": {
+    "poster": "assets/previews/tutorialGifCG-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 5850,
+    "preview": "assets/previews/tutorialGifCG-preview.webp"
+  },
+  "assets/gif/typeShootMC.gif": {
+    "poster": "assets/previews/typeShootMC-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 4600
+  },
+  "assets/gif/UEP_combined_scene.gif": {
+    "poster": "assets/previews/UEP_combined_scene-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 2930
+  },
+  "assets/gif/UEP_dynamic_minimap.gif": {
+    "poster": "assets/previews/UEP_dynamic_minimap-poster.webp",
+    "width": 720,
+    "height": 405,
+    "durationMs": 4900,
+    "preview": "assets/previews/UEP_dynamic_minimap-preview.webp"
+  },
+  "assets/gif/UEP_wfc_generation.gif": {
+    "poster": "assets/previews/UEP_wfc_generation-poster.webp",
+    "width": 800,
+    "height": 450,
+    "durationMs": 4000
+  },
+  "assets/gif/UpgradesGifCG.gif": {
+    "poster": "assets/previews/UpgradesGifCG-poster.webp",
+    "width": 600,
+    "height": 338,
+    "durationMs": 6800
+  },
+  "assets/gif/WFC_Gif.gif": {
+    "poster": "assets/previews/WFC_Gif-poster.webp",
+    "width": 602,
+    "height": 602,
+    "durationMs": 12720
+  }
+}

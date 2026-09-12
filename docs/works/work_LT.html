@@ -14,7 +14,6 @@
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=https://fonts.googleapis.com/css?family=Inconsolata:400,500,600,700|Raleway:400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -24,11 +23,14 @@
 
   <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="../assets/css/redesign.css?v=20260912-autoloop1" rel="stylesheet">
+  <link href="../assets/css/legacy-redesign.css?v=20260912-autoloop1" rel="stylesheet">
 
-  
+
 </head>
 
-<body>
+<body class="portfolio-site">
+  <navbar-component base="../" page="projects"></navbar-component>
 
   <!-- ======= Navbar ======= -->
   <div class="collapse navbar-collapse custom-navmenu" id="main-navbar">
@@ -38,25 +40,25 @@
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../index.html">Home</a></li>
-            
+
           </ul>
         </div>
         <div class="col-md-4">
           <ul class="custom-menu">
-            
+
             <li><a href="../about.html">About Me</a></li>
-            
+
           </ul>
         </div>
-        
-        
+
+
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../contact.html">Contact</a></li>
           </ul>
         </div>
-        
-        
+
+
 
       </div>
 
@@ -78,7 +80,7 @@
       <div class="container">
         <div class="row mb-4 align-items-center">
           <div class="col-md-6" data-aos="fade-up">
-            <h2>Lasered Toad</h2>
+            <h1>Lasered Toad</h1>
             <p>Portal 2 level created with level design rules.</p>
           </div>
         </div>
@@ -96,18 +98,18 @@
                 <p class="mb-4"><span class="text-muted">Design</span></p>
 
                 <div class="mb-5">
-                  <p>Lasered Toad is a Portal 2 level created with the tool of Portal 2 level editor without mods. 
+                  <p>Lasered Toad is a Portal 2 level created with the tool of Portal 2 level editor without mods.
                     It is designed to be a level that teaches a different way of playing Portal 2 to users. It is published in Portal 2 workshop and has his own level design document.
                     <br> Also there is a walkthrough commented by me, below in this page.
                   </p>
 
                 </div>
 
-                
+
                 <p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2949678200" target="_blank" class="readmore">Steam workshop</a></p>
                 <p><a href="../pdf/LDD_LaseredToad.pdf" target= "_blank" class="readmore">Level design document</a></p>
-                
-                
+
+
               </div>
             </div>
           </div>
@@ -116,10 +118,10 @@
     <section id="videoYoutubeLT" style="text-align: center;">
       <h2>Walkthrough commented by me</h2>
       <div style="text-align: center;padding: 2rem;">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/n929RXDF7KI?start=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <a class="legacy-video-facade" href="https://www.youtube.com/watch?v=n929RXDF7KI&amp;start=1" target="_blank" rel="noopener">Open walkthrough on YouTube ↗</a>
       </div>
     </section>
-    
+
 
   </main><!-- End #main -->
 
@@ -130,17 +132,17 @@
         <div class="col-sm-6">
           <p class="mb-1">Personal Portfolio</p>
           <div class="credits">
-            
+
             Sergi Sirvent
           </div>
         </div>
         <div class="col-sm-6 social text-md-end">
-          
-          
-          <a href="contact.html"><span class="bi bi-envelope-fill"></span></a>
+
+
+          <a href="../contact.html"><span class="bi bi-envelope-fill"></span></a>
           <a href="https://www.linkedin.com/in/sergi-sirvent-sempere-a3b633229/"><span class="bi bi-linkedin"></span></a>
           <a href="https://github.com/sergisirvent"><span class="bi bi-github"></span></a>
-         
+
 
         </div>
       </div>
@@ -159,6 +161,10 @@
   <!-- Template Main JS File -->
   <script src="../assets/js/main.js"></script>
 
+  <footer-component base="../"></footer-component>
+  <script src="../components/navbar.js?v=20260912-final3"></script>
+  <script src="../components/footer.js?v=20260912-final3"></script>
+  <script src="../assets/js/legacy-redesign.js?v=20260912-autoloop1"></script>
 </body>
 
 </html>

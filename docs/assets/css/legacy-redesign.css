@@ -1,0 +1,45 @@
+/* Shared treatment for the nine preserved legacy work pages. */
+.portfolio-site > .custom-navmenu,
+.portfolio-site > nav.custom-navbar,
+.portfolio-site > footer.footer,
+.portfolio-site > .back-to-top { display: none !important; }
+
+.portfolio-site main#main { max-width: 1440px; margin: 0 auto; padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem); }
+.portfolio-site main#main > .section:first-child { padding: 0 0 clamp(3rem, 7vw, 7rem); }
+.portfolio-site main#main > .section:first-child > .container:first-child { max-width: 880px; margin: 0; }
+.portfolio-site main#main h1, .portfolio-site main#main h2 { color: var(--portfolio-ink, #f3f0e9); font-size: clamp(2.4rem, 7vw, 6.5rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 1rem; }
+.portfolio-site main#main h3 { color: var(--portfolio-ink, #f3f0e9); }
+.portfolio-site main#main p { color: var(--portfolio-muted, #b4b6bd); max-width: 70ch; text-align: left; }
+.portfolio-site main#main > .section:first-child > .site-section { margin-top: 2rem; }
+.portfolio-site main#main > .section:first-child .row.align-items-stretch { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.portfolio-site main#main > .section:first-child .col-md-5,
+.portfolio-site main#main > .section:first-child .col-md-7 { width: auto; max-width: none; padding: 0; }
+.portfolio-site main#main > .section:first-child img { display: block; width: 100%; max-height: 560px; object-fit: contain; border: 1px solid rgba(239,62,66,.45); background: #121317; }
+.portfolio-site .sticky-content { position: static; }
+.portfolio-site .text-muted { color: #ef3e42 !important; font: 600 .75rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.portfolio-site a.readmore { display: inline-flex; min-height: 44px; align-items: center; border: 1px solid rgba(239,62,66,.7); padding: .65rem .85rem; color: #f3f0e9; }
+.portfolio-site a.readmore:hover, .portfolio-site a.readmore:focus-visible { color: #090a0c; background: #ef3e42; }
+.portfolio-site #detailedWork { border-top: 1px solid rgba(239,62,66,.55); padding-top: clamp(2rem, 5vw, 5rem); }
+.portfolio-site #detailedWork > h2 { font-size: clamp(2rem, 5vw, 4.5rem); margin-bottom: 2.5rem; }
+.portfolio-site #detailedWork > .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem) 0; border-bottom: 1px solid rgba(180,182,189,.22); }
+.portfolio-site #detailedWork > .row > .col-md-1,
+.portfolio-site #detailedWork > .row > .col-md-2,
+.portfolio-site #detailedWork > .row > .row { display: none; }
+.portfolio-site #detailedWork > .row > .col-md-4 { width: auto; max-width: none; padding: 0; }
+.portfolio-site #detailedWork h3 { font-size: clamp(1.3rem, 2.5vw, 2rem); margin-bottom: .75rem; }
+.portfolio-site #detailedWork img { display: block; width: 100%; max-height: 520px; object-fit: contain; background: #121317; border: 1px solid rgba(239,62,66,.35); }
+.portfolio-site .legacy-media { position: relative; min-width: 0; }
+.portfolio-site iframe { display: block; width: min(100%, 800px); aspect-ratio: 16/9; height: auto; margin: 0 auto; border: 1px solid rgba(239,62,66,.5); }
+.portfolio-site .legacy-video-facade { display: grid; place-items: center; width: min(100%, 800px); min-height: 220px; margin: 0 auto; padding: 2rem; border: 1px solid rgba(239,62,66,.5); background: linear-gradient(135deg, #1b1d22, #090a0c); color: #f3f0e9; text-align: center; font-weight: 700; }
+.portfolio-site .legacy-video-facade:hover, .portfolio-site .legacy-video-facade:focus-visible { background: #ef3e42; color: #090a0c; }
+@media (max-width: 700px) {
+  .portfolio-site main#main { padding: 2rem 1rem 4rem; }
+  .portfolio-site main#main > .section:first-child .row.align-items-stretch,
+  .portfolio-site #detailedWork > .row { grid-template-columns: 1fr; }
+  .portfolio-site #detailedWork > .row > .col-md-4.text-left,
+  .portfolio-site #detailedWork > .row > .col-md-4.text-right { order: 2; }
+  .portfolio-site #detailedWork > .row > .col-md-4.text-center { order: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-site *, .portfolio-site *::before, .portfolio-site *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

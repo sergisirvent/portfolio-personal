@@ -14,7 +14,6 @@
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=https://fonts.googleapis.com/css?family=Inconsolata:400,500,600,700|Raleway:400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -24,11 +23,14 @@
 
   <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="../assets/css/redesign.css?v=20260912-autoloop1" rel="stylesheet">
+  <link href="../assets/css/legacy-redesign.css?v=20260912-autoloop1" rel="stylesheet">
 
-  
+
 </head>
 
-<body>
+<body class="portfolio-site">
+  <navbar-component base="../" page="projects"></navbar-component>
 
   <!-- ======= Navbar ======= -->
   <div class="collapse navbar-collapse custom-navmenu" id="main-navbar">
@@ -38,25 +40,25 @@
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../index.html">Home</a></li>
-            
+
           </ul>
         </div>
         <div class="col-md-4">
           <ul class="custom-menu">
-            
+
             <li><a href="../about.html">About Me</a></li>
-            
+
           </ul>
         </div>
-        
-        
+
+
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../contact.html">Contact</a></li>
           </ul>
         </div>
-        
-        
+
+
 
       </div>
 
@@ -78,7 +80,7 @@
       <div class="container">
         <div class="row mb-4 align-items-center">
           <div class="col-md-6" data-aos="fade-up">
-            <h2>Crystal Guardians</h2>
+            <h1>Crystal Guardians</h1>
             <p>Demo of an isometric RTS/Roguelike Unity game. </p>
           </div>
         </div>
@@ -111,16 +113,16 @@
                   <p><a class="readmore" href="#detailedWork">Click to see more about my work</a></p>
                   <p><a href="https://do-videogames.webs.upv.es/juegos/crystal-guardians/" class="readmore">Play the game</a></p>
                 </ul>
-                
-                
+
+
               </div>
             </div>
           </div>
         </div>
     </section>
 
-   
-   
+
+
     <!-- Details of work section -->
     <section id="detailedWork">
 
@@ -129,7 +131,7 @@
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/tutorialGifCG.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/tutorialGifCG.gif" data-original="../assets/gif/tutorialGifCG.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Tutorial</h2>
@@ -144,20 +146,20 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Round upgrades</h2>
-          <p style="word-wrap: break-word;">When the player clears a certain number of rounds, he has to choose between three upgrades. This is why our game is like a roguelike, because if you survive enough rounds, you can upgrade your defenses. 
+          <p style="word-wrap: break-word;">When the player clears a certain number of rounds, he has to choose between three upgrades. This is why our game is like a roguelike, because if you survive enough rounds, you can upgrade your defenses.
           <br> There are different types of upgrades: currency, buildings, spells and unit upgrades. You will have to decide which one best suits your strategy </p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/UpgradesGifCG.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/UpgradesGifCG.gif" data-original="../assets/gif/UpgradesGifCG.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -166,14 +168,14 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
 
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/roundsGifCG.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/roundsGifCG.gif" data-original="../assets/gif/roundsGifCG.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Rounds feedback</h2>
@@ -188,7 +190,7 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
     </section>
@@ -201,17 +203,17 @@
         <div class="col-sm-6">
           <p class="mb-1">Personal Portfolio</p>
           <div class="credits">
-            
+
             Sergi Sirvent
           </div>
         </div>
         <div class="col-sm-6 social text-md-end">
-          
-          
-          <a href="contact.html"><span class="bi bi-envelope-fill"></span></a>
+
+
+          <a href="../contact.html"><span class="bi bi-envelope-fill"></span></a>
           <a href="https://www.linkedin.com/in/sergi-sirvent-sempere-a3b633229/"><span class="bi bi-linkedin"></span></a>
           <a href="https://github.com/sergisirvent"><span class="bi bi-github"></span></a>
-         
+
 
         </div>
       </div>
@@ -230,6 +232,10 @@
   <!-- Template Main JS File -->
   <script src="../assets/js/main.js"></script>
 
+  <footer-component base="../"></footer-component>
+  <script src="../components/navbar.js?v=20260912-final3"></script>
+  <script src="../components/footer.js?v=20260912-final3"></script>
+  <script src="../assets/js/legacy-redesign.js?v=20260912-autoloop1"></script>
 </body>
 
 </html>

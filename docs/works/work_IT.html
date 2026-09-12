@@ -14,7 +14,6 @@
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=https://fonts.googleapis.com/css?family=Inconsolata:400,500,600,700|Raleway:400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -24,11 +23,14 @@
 
   <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="../assets/css/redesign.css?v=20260912-autoloop1" rel="stylesheet">
+  <link href="../assets/css/legacy-redesign.css?v=20260912-autoloop1" rel="stylesheet">
 
-  
+
 </head>
 
-<body>
+<body class="portfolio-site">
+  <navbar-component base="../" page="projects"></navbar-component>
 
   <!-- ======= Navbar ======= -->
   <div class="collapse navbar-collapse custom-navmenu" id="main-navbar">
@@ -38,25 +40,25 @@
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../index.html">Home</a></li>
-            
+
           </ul>
         </div>
         <div class="col-md-4">
           <ul class="custom-menu">
-            
+
             <li><a href="../about.html">About Me</a></li>
-            
+
           </ul>
         </div>
-        
-        
+
+
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../contact.html">Contact</a></li>
           </ul>
         </div>
-        
-        
+
+
 
       </div>
 
@@ -78,7 +80,7 @@
       <div class="container">
         <div class="row mb-4 align-items-center">
           <div class="col-md-6" data-aos="fade-up">
-            <h2>Ice Tiles</h2>
+            <h1>Ice Tiles</h1>
             <p>Puzzle game with an integrated procedural algorithm for puzzle creation, developed with Unity.</p>
           </div>
         </div>
@@ -101,8 +103,8 @@
 
                 </div>
 
-                
-                
+
+
                 <p><a class="readmore" href="#detailedWork">See more about Ice Tiles</a></p>
                 <p><a href="../build/IceTiles_1.0.zip" class="readmore" target="_blank" download>Download the game</a></p>
               </div>
@@ -111,7 +113,7 @@
         </div>
     </section>
 
-    
+
     <!-- ======= Detailed work section ======= -->
     <section id="detailedWork">
 
@@ -120,7 +122,7 @@
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img style="border: 2px solid white;" src="../assets/gif/PathGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img style="border: 2px solid white;" src="../assets/gif/PathGif.gif" data-original="../assets/gif/PathGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Ice paths</h2>
@@ -134,10 +136,10 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -146,7 +148,7 @@
           <p style="word-wrap: break-word;">If you choose to walk on a tile that does not belong to the hard ice path, you will fall into the sea and you will have to start the level again.</p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/BrokenIce.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/BrokenIce.gif" data-original="../assets/gif/BrokenIce.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -155,18 +157,18 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
 
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/allPaths.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/allPaths.gif" data-original="../assets/gif/allPaths.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Procedural generation</h2>
-          <p style="word-wrap: break-word;">Thanks to rule-based procedural generation, the player will find a different challenge every time he re-enters a level. 
+          <p style="word-wrap: break-word;">Thanks to rule-based procedural generation, the player will find a different challenge every time he re-enters a level.
             <br> Say goodbye to prefabricated and repetitive levels.</p>
         </div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -177,10 +179,10 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -190,7 +192,7 @@
              <br> They may look adorable, but I don't recommend you touching them.</p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/Enemy.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/Enemy.gif" data-original="../assets/gif/Enemy.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -199,12 +201,12 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
         <!-- Detailed item, image first -->
         <div class="row align-items-center">
           <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-          <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/PowerUpGif.gif" alt="GIF"></div>
+          <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/PowerUpGif.gif" data-original="../assets/gif/PowerUpGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
           <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
           <div class="col-md-4 col-sm text-left">
             <h3>Power ups</h2>
@@ -218,12 +220,12 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
-      
-      
+
+
+
     </section>
   </main><!-- End #main -->
 
@@ -234,17 +236,17 @@
         <div class="col-sm-6">
           <p class="mb-1">Personal Portfolio</p>
           <div class="credits">
-            
+
             Sergi Sirvent
           </div>
         </div>
         <div class="col-sm-6 social text-md-end">
-          
-          
-          <a href="contact.html"><span class="bi bi-envelope-fill"></span></a>
+
+
+          <a href="../contact.html"><span class="bi bi-envelope-fill"></span></a>
           <a href="https://www.linkedin.com/in/sergi-sirvent-sempere-a3b633229/"><span class="bi bi-linkedin"></span></a>
           <a href="https://github.com/sergisirvent"><span class="bi bi-github"></span></a>
-         
+
 
         </div>
       </div>
@@ -263,6 +265,10 @@
   <!-- Template Main JS File -->
   <script src="../assets/js/main.js"></script>
 
+  <footer-component base="../"></footer-component>
+  <script src="../components/navbar.js?v=20260912-final3"></script>
+  <script src="../components/footer.js?v=20260912-final3"></script>
+  <script src="../assets/js/legacy-redesign.js?v=20260912-autoloop1"></script>
 </body>
 
 </html>

@@ -473,7 +473,9 @@ p {
 }
 
 .gifDetailed {
-    width: 500px;
+    max-width: 640px;
+    width: 100%;
+    height: auto;
     border: 2px solid #ffffff;
 }
 

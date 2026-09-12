@@ -14,7 +14,6 @@
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=https://fonts.googleapis.com/css?family=Inconsolata:400,500,600,700|Raleway:400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -24,11 +23,14 @@
 
   <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="../assets/css/redesign.css?v=20260912-autoloop1" rel="stylesheet">
+  <link href="../assets/css/legacy-redesign.css?v=20260912-autoloop1" rel="stylesheet">
 
-  
+
 </head>
 
-<body>
+<body class="portfolio-site">
+  <navbar-component base="../" page="projects"></navbar-component>
 
   <!-- ======= Navbar ======= -->
   <div class="collapse navbar-collapse custom-navmenu" id="main-navbar">
@@ -38,25 +40,25 @@
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../index.html">Home</a></li>
-            
+
           </ul>
         </div>
         <div class="col-md-4">
           <ul class="custom-menu">
-            
+
             <li><a href="../about.html">About Me</a></li>
-            
+
           </ul>
         </div>
-        
-        
+
+
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../contact.html">Contact</a></li>
           </ul>
         </div>
-        
-        
+
+
 
       </div>
 
@@ -78,7 +80,7 @@
       <div class="container">
         <div class="row mb-4 align-items-center">
           <div class="col-md-6" data-aos="fade-up">
-            <h2>Asteroids</h2>
+            <h1>Asteroids</h1>
             <p>A recreation of the famous arcade game, with some improvements, developed with C++ and only using vectorial drawing.</p>
           </div>
         </div>
@@ -100,8 +102,8 @@
                   <p>Also this project has a binary file where all the user data is saved. You can access to this document with an independent program that is also in the project (Admin Console). This project is developed with C++ and supported with the ESAT graphic library.</p>
                 </div>
 
-                
-                
+
+
                 <p><a class="readmore" href="#detailedWork">See more</a></p>
                 <p><a class="readmore" href="https://youtu.be/K-LyWfPCxEo" target="_blank">Gameplay</a></p>
                 <p><a href="https://drive.google.com/file/d/1fNklp-N2BtIaxbEKm5L0ql37Gr3iGIxL/view?usp=sharing" class="readmore" target="_blank" download>Download the project</a></p>
@@ -111,7 +113,7 @@
         </div>
     </section>
 
-    
+
     <!-- ======= Detailed work section ======= -->
     <section id="detailedWork">
 
@@ -120,7 +122,7 @@
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img style="border: 2px solid white;" src="../assets/gif/logingif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img style="border: 2px solid white;" src="../assets/gif/logingif.gif" data-original="../assets/gif/logingif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Login Page</h2>
@@ -135,10 +137,10 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -148,7 +150,7 @@
           <p style="word-wrap: break-word;">This page has validation process, all fields are mandatory, passwords must be equal and username is unique.</p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/registerGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/registerGif.gif" data-original="../assets/gif/registerGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -157,14 +159,14 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
 
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/scoresGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/scoresGif.gif" data-original="../assets/gif/scoresGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Best scores</h2>
@@ -178,10 +180,10 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -190,7 +192,7 @@
           <p style="word-wrap: break-word;"> Classic mode. The player has 3 lifes and there are infinite rounds. If the highscore is passed, the scores ranking will be updated.</p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/singleGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/singleGif.gif" data-original="../assets/gif/singleGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -199,12 +201,12 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
         <!-- Detailed item, image first -->
         <div class="row align-items-center">
             <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-            <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/multiGif.gif" alt="GIF"></div>
+            <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/multiGif.gif" data-original="../assets/gif/multiGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
             <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
             <div class="col-md-4 col-sm text-left">
               <h3>Multiplayer mode</h2>
@@ -217,7 +219,7 @@
             <div class="col-md-6 col-sm-10">
               <hr width="100%">
             </div>
-            <div class="col-md-3 col-sm-1"></div> 
+            <div class="col-md-3 col-sm-1"></div>
           </div>
         </div>
 
@@ -228,9 +230,9 @@
             <p style="word-wrap: break-word;">Extra gamemode where two players fight each other. The second player is controlled with other keys.<br> Two players must be logged in to play this gamemode.</p>
           </div>
           <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-          <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/combatGif.gif" alt="GIF"></div>
-          
-          
+          <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/combatGif.gif" data-original="../assets/gif/combatGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
+
+
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
         <!-- Separation line -->
         <div class="row">
@@ -238,13 +240,13 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
 
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/saveGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/saveGif.gif" data-original="../assets/gif/saveGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Saving games</h2>
@@ -257,7 +259,7 @@
         <div class="col-md-6 col-sm-10">
           <hr width="100%">
         </div>
-        <div class="col-md-3 col-sm-1"></div> 
+        <div class="col-md-3 col-sm-1"></div>
       </div>
     </div>
 
@@ -268,9 +270,9 @@
         <p style="word-wrap: break-word;">Independent program in the project where the admin can add, edit, delete and see all the users that are in the binary file of users. <br> This programs needs admin credentials to be inicialized.</p>
       </div>
       <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-      <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/consoleGif.gif" alt="GIF"></div>
-      
-      
+      <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/consoleGif.gif" data-original="../assets/gif/consoleGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
+
+
     <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
     <!-- Separation line -->
     <div class="row">
@@ -278,11 +280,11 @@
       <div class="col-md-6 col-sm-10">
         <hr width="100%">
       </div>
-      <div class="col-md-3 col-sm-1"></div> 
+      <div class="col-md-3 col-sm-1"></div>
     </div>
   </div>
-      
-      
+
+
     </section>
   </main><!-- End #main -->
 
@@ -293,17 +295,17 @@
         <div class="col-sm-6">
           <p class="mb-1">Personal Portfolio</p>
           <div class="credits">
-            
+
             Sergi Sirvent
           </div>
         </div>
         <div class="col-sm-6 social text-md-end">
-          
-          
-          <a href="contact.html"><span class="bi bi-envelope-fill"></span></a>
+
+
+          <a href="../contact.html"><span class="bi bi-envelope-fill"></span></a>
           <a href="https://www.linkedin.com/in/sergi-sirvent-sempere-a3b633229/"><span class="bi bi-linkedin"></span></a>
           <a href="https://github.com/sergisirvent"><span class="bi bi-github"></span></a>
-         
+
 
         </div>
       </div>
@@ -322,6 +324,10 @@
   <!-- Template Main JS File -->
   <script src="../assets/js/main.js"></script>
 
+  <footer-component base="../"></footer-component>
+  <script src="../components/navbar.js?v=20260912-final3"></script>
+  <script src="../components/footer.js?v=20260912-final3"></script>
+  <script src="../assets/js/legacy-redesign.js?v=20260912-autoloop1"></script>
 </body>
 
 </html>

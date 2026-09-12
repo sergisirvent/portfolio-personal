@@ -44,6 +44,20 @@ const database = {
                 filter: "mainProjects"
             },
             {
+                id: "NOHMEN",
+                title: "Nohmen: Blood Rites",
+                language: "Unreal Engine · C++",
+                image: "nohmenLogo.jpeg",
+                filter: "mainProjects"
+            },
+            {
+                id: "cau_counter_app",
+                title: "CAU Counter",
+                language: "Flutter · Dart · IOS/Android",
+                image: "miniCauCounter.png",
+                filter: "mainProjects"
+            },
+            {
                 id: "CM",
                 title: "Custom Market",
                 language: "Stardew Valley · Garry's Mod · PCG",
@@ -922,6 +936,71 @@ const database = {
             ]
         },
         {
+            id: "NOHMEN",
+            head: {
+                title: "Nohmen: Blood Rites",
+                description: "Dark fantasy combat with fixed cameras, created as a group project for Steam."
+            },
+            body: {
+                image: "nohmenLogo.jpeg",
+                title: "Nohmen: Blood Rites - Group project",
+                technology: "Unreal Engine · C++ · New Rites Games",
+                content: [
+                    "Nohmen: Blood Rites is a Steam group title by New Rites Games. Genre of Combat and Fixed cameras.",
+                    "Kento Kozuki returns home after the war and discovers his family castle corrupted by an ancient evil trapped inside a nōmen mask.",
+                    "To imprison it again, he must recover lost relics, fight through corrupted castle creatures and perform a final ritual to restore the natural order.",
+                    "My work focused on combat mechanics, parry and defense, dismemberment and impact feedback."
+                ],
+                contribution: [
+                    "Combat system design",
+                    "Parry and defensive mechanics",
+                    "Enemy reactions and behavior",
+                    "Dismemberment system",
+                    "Combat feedback and polish"
+                ],
+                links: {
+                    playTheGame: "https://store.steampowered.com/app/4522430/Nohmen_Blood_Rites/",
+                    videoYoutubeEmbedLink: "https://www.youtube.com/embed/4e2ESY6Culk?si=9LdpCDH7sCLiVL4j",
+                    videoSectionTitle: "Game trailer",
+                    videoBtnLabel: "Watch trailer"
+                }
+            },
+            sections: [
+                {
+                    title: "Combat system",
+                    paragraphs: [
+                        "Worked on the core combat system, from attack timing to hit response and move flow.",
+                        "Focus was on mechanics that keep the fight feeling precise and engaging."
+                    ],
+                    image: "combatSystem.gif"
+                },
+                {
+                    title: "Parry and defense",
+                    paragraphs: [
+                        "Implemented systems that reward good timing and defensive decisions.",
+                        "This gives players more control and makes encounters about strategy as well as offense."
+                    ],
+                    image: "defenseNohmen.gif"
+                },
+                {
+                    title: "Dismemberment system",
+                    paragraphs: [
+                        "Added a dismemberment system that changes enemy reactions after strong hits.",
+                        "This mechanic reinforces combat impact and makes each successful strike feel meaningful."
+                    ],
+                    image: "dismember.gif"
+                },
+                {
+                    title: "Action feedback",
+                    paragraphs: [
+                        "Added visual and audio cues to make every hit, block and enemy reaction more informative.",
+                        "This includes dismemberment effects, weapon trails and impact responses to support the combat system."
+                    ],
+                    image: "feedBack.gif"
+                }
+            ]
+        },
+        {
             id: "CHESS",
             head: {
                 title: "Chendless",
@@ -1187,5 +1266,73 @@ const database = {
                 }
             ]
         },
+        {
+            id: "cau_counter_app",
+            head: {
+                title: "CAU Counter",
+                description: "Complementary app for the traditional CAU game from Alcoy, designed to play with a single deck and share results with friends."
+            },
+            body: {
+                image: "miniCauCounter.png",
+                title: "CAU Counter - Personal project",
+                technology: "Flutter · Dart",
+                content: [
+                    "Complementary app for the traditional CAU card game from Alcoy, created after realizing the original game requires two decks and I only had one.",
+                    "Detecting this problem sparked the idea to build an app that lets you enjoy the game with a single deck while still tracking matches and scores.",
+                    "Saves personal statistics and makes it easy to share results with friends via QR export.",
+                    "Built with Flutter and available for Android and iOS." 
+                ]
+            },
+            sections: [
+                {
+                    title: "Home and Settings",
+                    paragraphs: [
+                        "Main screen with quick access to gameplay, statistics, and premium purchases.",
+                        "Allows toggling music and effects, switching language between Spanish, Catalan, and English, and accessing the game rules."
+                    ],
+                    image: "homePage.jpeg"
+                },
+                {
+                    title: "Team Creation",
+                    paragraphs: [
+                        "Screen to configure teams with custom names, colors, and members.",
+                        "Validates that each team has at least one player and enables fast team management before starting a match."
+                    ],
+                    image: "teamCreation.jpeg"
+                },
+                {
+                    title: "Match Recording",
+                    paragraphs: [
+                        "Gameplay interface for registering rounds, cards, and team scores.",
+                        "Includes contextual help, error handling, undo actions, and a match history to manage game flow."
+                    ],
+                    image: "gameplay.jpeg"
+                },
+                {
+                    title: "Statistics and Summary",
+                    paragraphs: [
+                        "All match statistics are saved and displayed on a personal metrics page.",
+                        "Users can capture a visual summary of their stats and save it to the gallery as an image."
+                    ],
+                    image: "stats.jpeg"
+                },
+                {
+                    title: "Export and Import Matches",
+                    paragraphs: [
+                        "Generates a QR code with match data for sharing or later import.",
+                        "Includes an integrated scanner to quickly load matches from another device."
+                    ],
+                    image: "qr.jpeg"
+                },
+                {
+                    title: "Monetization and Premium",
+                    paragraphs: [
+                        "Ad integration with an in-app purchase option to remove ads.",
+                        "Supports restoring purchases and premium access settings."
+                    ],
+                    image: "premium.jpg"
+                }
+            ]
+        }
     ]
 }

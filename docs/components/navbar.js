@@ -1,42 +1,34 @@
 class Navbar extends HTMLElement {
-
-    isActivePage = (page) => this.getAttribute('page') === page ? 'active' : '';
-
-    code = `
-          <nav class="navbar navbar-light custom-navbar container">
-            <div class="d-flex justify-content-between align-items-center w-100">
-              <a class="navbar-brand" href="index.html">Sergi Sirvent.</a>
-              <!-- Burger -->
-              <a href="#" class="burger d-flex d-md-none" data-bs-toggle="collapse" data-bs-target="#main-navbar">
-                <span></span>
-              </a>
-              
-              <!-- Desktop nav -->
-              <div id="desktop-navigation" class="d-none d-md-flex gap-5">
-                <a class="fs-5 text-black ${this.isActivePage('home')}    " href="index.html"  >Home</a>
-                <a class="fs-5 text-black ${this.isActivePage('about me')}" href="about.html"  >About Me</a>
-                <a class="fs-5 text-black ${this.isActivePage('contact')} " href="contact.html">Contact</a>
-            </div>
+  connectedCallback() {
+    const page = this.getAttribute('page') || '';
+    const base = this.getAttribute('base') || './';
+    const link = (href) => `${base}${href}`;
+    const active = (name) => page === name ? ' aria-current="page"' : '';
+    this.innerHTML = `
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="portfolio-nav" data-nav>
+        <div class="portfolio-nav__inner">
+          <a class="portfolio-brand" href="${link('index.html')}">Sergi Sirvent</a>
+          <button class="portfolio-nav__toggle" type="button" aria-expanded="false" aria-controls="portfolio-navigation">Menu</button>
+          <nav id="portfolio-navigation" class="portfolio-nav__links" aria-label="Primary navigation">
+            <a href="${link('index.html')}"${active('home')}>Home</a>
+            <a href="${link('works.html')}"${active('projects')}>Projects</a>
+            <a href="${link('about.html')}"${active('about')}>About</a>
+            <a href="${link('contact.html')}"${active('contact')}>Contact</a>
+            <a href="${link('pdf/CV-2024-ENG.pdf')}" target="_blank" rel="noopener">CV ↗</a>
           </nav>
-          
-          <div class="collapse navbar-collapse custom-navmenu d-md-none" id="main-navbar">
-            <div class="container py-2 py-md-5">
-              <div class="row align-items-start">
-                <div class="col-md-2">
-                  <ul class="custom-menu">
-                    <li class="${this.isActivePage('home')}"><a href="index.html">Home</a></li>
-                    <li class="${this.isActivePage('about me')}"><a href="about.html">About Me</a></li>
-                    <li class="${this.isActivePage('contact')}"><a href="contact.html">Contact</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-    `
-
-    connectedCallback() {
-        this.innerHTML = this.code;
-    }
+        </div>
+      </header>`;
+    const toggle = this.querySelector('.portfolio-nav__toggle');
+    const nav = this.querySelector('#portfolio-navigation');
+    const close = () => { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); };
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    this.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); toggle.focus(); } });
+    nav.addEventListener('click', close);
+  }
 }
 
 customElements.define('navbar-component', Navbar);

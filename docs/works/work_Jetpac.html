@@ -14,7 +14,6 @@
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=https://fonts.googleapis.com/css?family=Inconsolata:400,500,600,700|Raleway:400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -24,11 +23,14 @@
 
   <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
+  <link href="../assets/css/redesign.css?v=20260912-autoloop1" rel="stylesheet">
+  <link href="../assets/css/legacy-redesign.css?v=20260912-autoloop1" rel="stylesheet">
 
-  
+
 </head>
 
-<body>
+<body class="portfolio-site">
+  <navbar-component base="../" page="projects"></navbar-component>
 
   <!-- ======= Navbar ======= -->
   <div class="collapse navbar-collapse custom-navmenu" id="main-navbar">
@@ -38,25 +40,25 @@
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../index.html">Home</a></li>
-            
+
           </ul>
         </div>
         <div class="col-md-4">
           <ul class="custom-menu">
-            
+
             <li><a href="../about.html">About Me</a></li>
-            
+
           </ul>
         </div>
-        
-        
+
+
         <div class="col-md-4">
           <ul class="custom-menu">
             <li><a href="../contact.html">Contact</a></li>
           </ul>
         </div>
-        
-        
+
+
 
       </div>
 
@@ -78,7 +80,7 @@
       <div class="container">
         <div class="row mb-4 align-items-center">
           <div class="col-md-6" data-aos="fade-up">
-            <h2>Jetpac</h2>
+            <h1>Jetpac</h1>
             <p>A recreation of the famous arcade game developed with C++ using sprites and supported by the ESAT graphic library.</p>
           </div>
         </div>
@@ -97,15 +99,15 @@
 
                 <div class="mb-5">
                   <p>
-                    Your first step will be to assemble the spaceship, then refuel it and get on it. In the game there are four different types of ships in which you will have to do this process. All this while dodging the different enemies in the game. 
+                    Your first step will be to assemble the spaceship, then refuel it and get on it. In the game there are four different types of ships in which you will have to do this process. All this while dodging the different enemies in the game.
                   </p>
                   <p>
                     Your movement is based on your jetpack, use it to grab the different pieces and to fuel the ship. Also the player has a shoot to defend himself.
                   </p>
                 </div>
 
-                
-                
+
+
                 <p><a class="readmore" href="#detailedWork">See more about Jetpac</a></p>
                 <p><a class="readmore" href="https://youtu.be/MVbF2QhI1ps" target="_blank">Gameplay</a></p>
                 <p><a href="https://drive.google.com/file/d/1EF8VG-5fTy9PbUILGqok1cdU3IxrMHwN/view?usp=sharing" class="readmore" target="_blank" download>Download the project</a></p>
@@ -115,7 +117,7 @@
         </div>
     </section>
 
-    
+
     <!-- ======= Detailed work section ======= -->
     <section id="detailedWork">
 
@@ -124,7 +126,7 @@
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img style="border: 2px solid white;" src="../assets/gif/menuJetpac.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img style="border: 2px solid white;" src="../assets/gif/menuJetpac.gif" data-original="../assets/gif/menuJetpac.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Main menu</h2>
@@ -138,10 +140,10 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -150,7 +152,7 @@
           <p style="word-wrap: break-word;">The player has to collect the spaceship pieces and put them into the disassembled ship.</p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/assemblyGifJet.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/assemblyGifJet.gif" data-original="../assets/gif/assemblyGifJet.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -159,14 +161,14 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
 
       <!-- Detailed item, image first -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/fuelingGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/fuelingGif.gif" data-original="../assets/gif/fuelingGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
         <div class="col-md-4 col-sm text-left">
           <h3>Fueling</h2>
@@ -180,10 +182,10 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
       </div>
-      
+
       <!-- Detailed item, image last -->
       <div class="row align-items-center">
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
@@ -192,7 +194,7 @@
           <p style="word-wrap: break-word;">This type of attack goes through the screen borders and is useful to beat enemies. <br> Also has a little effect that gives movement sensation to the player.</p>
         </div>
         <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
-        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/shootGif.gif" alt="GIF"></div>
+        <div class="col-md-4 col-sm text-center"><img class="gifDetailed" src="../assets/gif/shootGif.gif" data-original="../assets/gif/shootGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
         <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
 
         <!-- Separation line -->
@@ -201,12 +203,12 @@
           <div class="col-md-6 col-sm-10">
             <hr width="100%">
           </div>
-          <div class="col-md-3 col-sm-1"></div> 
+          <div class="col-md-3 col-sm-1"></div>
         </div>
         <!-- Detailed item, image first -->
         <div class="row align-items-center">
             <div class="col-md-1 col-sm-0" style="background-color: aqua;"></div>
-            <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/multiJetpacGif.gif" alt="GIF"></div>
+            <div class="col-md-4 col-sm text-center"><img class="gifDetailed" style="border: 2px solid white;" src="../assets/gif/multiJetpacGif.gif" data-original="../assets/gif/multiJetpacGif.gif" loading="lazy" decoding="async" alt="GIF"></div>
             <div class="col-md-2 col-sm-0" style="background-color: aqua;"></div>
             <div class="col-md-4 col-sm text-left">
               <h3>Multiplayer mode</h2>
@@ -219,7 +221,7 @@
             <div class="col-md-6 col-sm-10">
               <hr width="100%">
             </div>
-            <div class="col-md-3 col-sm-1"></div> 
+            <div class="col-md-3 col-sm-1"></div>
           </div>
         </div>
     </section>
@@ -232,17 +234,17 @@
         <div class="col-sm-6">
           <p class="mb-1">Personal Portfolio</p>
           <div class="credits">
-            
+
             Sergi Sirvent
           </div>
         </div>
         <div class="col-sm-6 social text-md-end">
-          
-          
-          <a href="contact.html"><span class="bi bi-envelope-fill"></span></a>
+
+
+          <a href="../contact.html"><span class="bi bi-envelope-fill"></span></a>
           <a href="https://www.linkedin.com/in/sergi-sirvent-sempere-a3b633229/"><span class="bi bi-linkedin"></span></a>
           <a href="https://github.com/sergisirvent"><span class="bi bi-github"></span></a>
-         
+
 
         </div>
       </div>
@@ -261,6 +263,10 @@
   <!-- Template Main JS File -->
   <script src="../assets/js/main.js"></script>
 
+  <footer-component base="../"></footer-component>
+  <script src="../components/navbar.js?v=20260912-final3"></script>
+  <script src="../components/footer.js?v=20260912-final3"></script>
+  <script src="../assets/js/legacy-redesign.js?v=20260912-autoloop1"></script>
 </body>
 
 </html>
