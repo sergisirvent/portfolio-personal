@@ -1,0 +1,56 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=17mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{090A0C}
+\definecolor{red}{HTML}{EF3E42}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.25em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}[\vspace{1pt}\color{red}\rule{\linewidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\newcommand{\role}[3]{\textbf{#1} \hfill \textbf{#2}\\[-1pt]\textit{#3}\par}
+\newcommand{\project}[3]{\textbf{#1} \hfill \textit{#2}\\[-1pt]#3\par}
+\begin{document}
+{\Huge\bfseries SERGI SIRVENT SEMPERE}\\[2pt]
+{\large\bfseries Game and Software Developer}\\[4pt]
+Valencia, Spain \enspace | \enspace (+34) 618 893 972 \enspace | \enspace \href{mailto:sergisise@gmail.com}{sergisise@gmail.com}\\[-1pt]
+\href{https://sergisirvent.github.io/portfolio-personal/}{sergisirvent.github.io/portfolio-personal} \enspace | \enspace \href{https://www.linkedin.com/in/sergi-sirvent-sempere-a3b633229/}{linkedin.com/in/sergi-sirvent-sempere-a3b633229} \enspace | \enspace \href{https://github.com/sergisirvent}{github.com/sergisirvent} \enspace | \enspace \href{https://sergi-sirvent.itch.io/}{sergi-sirvent.itch.io}
+\section{Professional Summary}
+Game and software developer focused on C++, real-time graphics, gameplay systems and cross-platform tools. Experienced with Unreal Engine, OpenGL, Unity, mobile development, Business Intelligence and Agile/Scrum teams. Starting Games Programming Technology at Coventry University in 2026.
+\section{Technical Skills}
+\textbf{Languages:} C++, C, C\#, JavaScript, SQL, Kotlin, Swift, Dart, Lua\\
+\textbf{Game and graphics:} Unreal Engine, Unity, OpenGL, OpenGL ES, ImGui, ECS architecture, real-time rendering\\
+\textbf{Tools and platforms:} Git, Perforce, Flutter, Android, .NET, Siemens Opcenter, XML, ARM assembly
+\section{Selected Projects}
+\project{Mentat Engine}{C++20, OpenGL, OpenGL ES, Android, Lua, ImGui}{Cross-platform 3D graphics engine developed from scratch at ESAT. Built an ECS-based runtime, ImGui editor, XML scene workflow, Lua scripting, asynchronous job system, resource streaming and desktop/Android rendering backends. \href{https://www.youtube.com/watch?v=drM68_Kbt9I}{Engine demo}.}
+\project{Nohmen: Blood Rites}{Unreal Engine, C++, New Rites Games}{Steam group project. Contributed to combat system design, parry and defensive mechanics, enemy reactions, dismemberment and combat feedback. \href{https://store.steampowered.com/app/4522430/Nohmen_Blood_Rites/}{Steam page}.}
+\project{CAU Counter}{Flutter, Dart, Android, iOS}{Personal companion app for the CAU card game, including match recording, statistics and QR sharing of results.}
+\section{Professional Experience}
+\role{MI Engineer}{2024-2026}{MAVAL}
+Worked with Business Intelligence and Siemens licensed environments, deploying solutions on client servers for several companies. Handled sensitive configuration and production code where reliability and careful change management were essential.
+\role{Mobile Programming Programme}{2023-2024}{Hiberus - Heroes and Heroines}
+Four-month practical programme using Android, iOS and Flutter in real mobile programming projects. Worked within Agile methodologies and collaborative delivery processes.
+\role{Data Analyst Intern}{2022}{Mercanza SL}
+Worked in a Scrum team using Qlik Sense to analyse data patterns and behaviours and communicate findings to the team.
+\section{Education}
+\role{Games Programming Technology}{2026-2027}{Coventry University, United Kingdom}
+Postgraduate programme focused on advanced game programming technology.
+
+\role{Degree in Videogame Programming}{2023-2026}{ESAT, Valencia}
+Programme focused on engine programming, gameplay and interactive systems.
+\role{Degree in Interactive Digital Content}{2023}{ENTI-UB, Barcelona -- SICUE exchange}
+Applied degree focused on the design and creation of video games, connecting programming and game design profiles.
+
+\role{Degree in Interactive Technologies}{2019-2023}{Polytechnic University of Valencia (UPV)}
+Websites, applications, video games and IoT, with team-based Scrum work.
+\section{Languages}
+Spanish (native) \enspace | \enspace Valencian/Catalan (native) \enspace | \enspace English (Cambridge C1 / CAE) \enspace | \enspace Japanese (learning)
+\end{document}
