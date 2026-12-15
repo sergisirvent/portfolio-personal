@@ -15,7 +15,7 @@ class Navbar extends HTMLElement {
             <a href="${link('works.html')}"${active('projects')}>Projects</a>
             <a href="${link('about.html')}"${active('about')}>About</a>
             <a href="${link('contact.html')}"${active('contact')}>Contact</a>
-            <a href="${link('pdf/CV-2026-SergiSirvent.pdf')}" target="_blank" rel="noopener">CV ↗</a>
+            <a href="${link('pdf/Sergi-Sirvent-Gameplay-CV.pdf')}" download>CV ↗</a>
           </nav>
         </div>
       </header>`;
