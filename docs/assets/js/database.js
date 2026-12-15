@@ -2,88 +2,118 @@ const database = {
     home: {
         items: [
             {
-                id: "MENTAT",
-                title: "Mentat Engine",
-                language: "C++ · OpenGL · Android",
-                image: "mentat_engine_card.jpg",
-                filter: "mainProjects"
+                id: "NOHMEN",
+                title: "Nohmen: Blood Rites",
+                language: "Unreal Engine · C++",
+                image: "nohmenLogo.jpeg",
+                filter: "games",
+                featured: {
+                    role: "Gameplay programming",
+                    summary: "I programmed parries, enemy reactions and hit feedback for a fixed-camera action game with New Rites Games.",
+                    preview: "defenseNohmen"
+                }
             },
             {
-                id: "MEMORISLAND",
-                title: "MemorIsland",
-                language: "Unity 6 · C# · Mobile",
-                image: "memorisland-card.webp",
-                filter: "mainProjects games prototype"
+                id: "MENTAT",
+                title: "Mentat Engine",
+                language: "C++20 · OpenGL · Lua",
+                image: "mentat_engine_card.jpg",
+                filter: "tools",
+                featured: {
+                    role: "Engine programming",
+                    summary: "I built a 3D engine from scratch with a scene editor, asynchronous resource loading and rendering on desktop and Android.",
+                    preview: "mentat_editor"
+                }
             },
             {
                 id: "FPSNET",
                 title: "Networked FPS",
                 language: "Unity 6 · C# · TCP/UDP",
                 image: "fps-networking-card.webp",
-                filter: "mainProjects games prototype"
+                filter: "games prototype",
+                featured: {
+                    role: "Network programming",
+                    summary: "I wrote a Unity client and a C# server, then tested shared pickups and respawns with simulated latency and packet loss.",
+                    preview: "fps-clients"
+                }
+            },
+            {
+                id: "UEP",
+                title: "Unreal Engine Plugins",
+                language: "Unreal Engine 5.5 · C++",
+                image: "UnrealPlugins_card.png",
+                filter: "tools",
+                featured: {
+                    role: "Tools programming",
+                    summary: "I wrote two reusable plugins. One generates cities with Wave Function Collapse and the other maps them in real time.",
+                    preview: "UEP_dynamic_minimap"
+                }
+            },
+            {
+                id: "MEMORISLAND",
+                title: "MemorIsland",
+                language: "Unity 6 · C# · Mobile",
+                image: "memorisland-card.webp",
+                filter: "games prototype",
+                featured: {
+                    role: "Mobile gameplay",
+                    summary: "Players sail past an island and paint it from memory. I developed the island generator, touch controls and online leaderboards.",
+                    preview: "memorisland-story"
+                }
+            },
+            {
+                id: "MN",
+                title: "Movie Ninja",
+                language: "C++17 · SDL3 · OpenGL",
+                image: "MovieNinja_card.jpg",
+                filter: "games apps",
+                featured: {
+                    role: "Cross-platform development",
+                    summary: "I built a movie catalogue and a 3D minigame that share rendering and input code across Windows, macOS, iOS and Android.",
+                    preview: "MovieNinja_game"
+                }
             },
             {
                 id: "RD",
                 title: "Railgun Defender: AEGIS",
                 language: "Unity",
                 image: "RD.png",
-                filter: "mainProjects"
+                filter: "games"
             },
             {
                 id: "JIMBO",
                 title: "Jimbo Delta Tower",
                 language: "Unreal Engine C++",
                 image: "JIM_BACK.png",
-                filter: "mainProjects games"
+                filter: "games"
             },
             {
                 id: "COM",
                 title: "Compendium",
                 language: "Unity",
                 image: "COM_Back.png",
-                filter: "mainProjects"
-            },
-            {
-                id: "MN",
-                title: "Movie Ninja",
-                language: "C++ · SDL3 · PC/Mac/iOS/Android",
-                image: "MovieNinja_card.jpg",
-                filter: "mainProjects"
-            },
-            {
-                id: "UEP",
-                title: "Unreal Engine Plugins",
-                language: "Unreal Engine 5.5 · C++ · Plugins",
-                image: "UnrealPlugins_card.png",
-                filter: "mainProjects"
-            },
-            {
-                id: "NOHMEN",
-                title: "Nohmen: Blood Rites",
-                language: "Unreal Engine · C++",
-                image: "nohmenLogo.jpeg",
-                filter: "mainProjects"
+                filter: "games"
             },
             {
                 id: "cau_counter_app",
                 title: "CAU Counter",
-                language: "Flutter · Dart · IOS/Android",
+                language: "Flutter · Dart · iOS/Android",
                 image: "miniCauCounter.png",
-                filter: "mainProjects"
+                filter: "apps"
             },
             {
                 id: "CM",
                 title: "Custom Market",
                 language: "Stardew Valley · Garry's Mod · PCG",
                 image: "customMarketCard.jpg",
-                filter: "mainProjects"
+                filter: "tools"
             },
             {
                 id: "IAT",
                 title: "Terror map tool",
                 language: "Unreal Engine C++",
                 image: "alien.png",
-                filter: "prototype"
+                filter: "tools prototype"
             },
             {
                 id: "IAP",
@@ -97,21 +127,21 @@ const database = {
                 title: "Yuki No Kazan",
                 language: "C++ & OpenGL",
                 image: "YNK.png",
-                filter: "mainProjects"
+                filter: "games"
             },
             {
                 id: "asteroids",
                 title: "Asteroids",
                 language: "C++",
                 image: "miniAsteroids.jpg",
-                filter:  "games"
+                filter: "games"
             },
             {
                 id: "CHESS",
                 title: "Chendless",
                 language: "Unity",
                 image: "Chendless.png",
-                filter: "mainProjects games"
+                filter: "games"
             },
             {
                 id: "IT",
@@ -135,15 +165,8 @@ const database = {
                 filter: "games"
             },
             {
-                id: "Jetpac",
-                title: "Jetpac",
-                language: "C++",
-                image: "jetpacMenu.jpg",
-                filter: "games"
-            },
-            {
                 id: "TLOA",
-                title: "The last of Angle",
+                title: "The Last of Angle",
                 language: "Unity VR",
                 image: "TLOA.jpg",
                 filter: "games prototype"
@@ -153,14 +176,14 @@ const database = {
                 title: "Crystal Guardians",
                 language: "Unity",
                 image: "miniaturaCG.jpg",
-                filter: "prototype"
+                filter: "games prototype"
             },
             {
                 id: "SM",
                 title: "Shooter Mole",
-                language: "Unreal engine",
+                language: "Unreal Engine",
                 image: "shooterMole.jpg",
-                filter: "protoype"
+                filter: "games prototype"
             }
         ]
     },
@@ -1079,17 +1102,16 @@ const database = {
             id: "NOHMEN",
             head: {
                 title: "Nohmen: Blood Rites",
-                description: "Dark fantasy combat with fixed cameras, created as a group project for Steam."
+                description: "I programmed parries, enemy reactions and hit feedback in Unreal Engine with C++ for this fixed-camera action game."
             },
             body: {
                 image: "nohmenLogo.jpeg",
-                title: "Nohmen: Blood Rites - Group project",
-                technology: "Unreal Engine · C++ · New Rites Games",
+                title: "Team project · New Rites Games",
+                technology: "Unreal Engine · C++",
                 content: [
-                    "Nohmen: Blood Rites is a Steam group title by New Rites Games. Genre of Combat and Fixed cameras.",
-                    "Kento Kozuki returns home after the war and discovers his family castle corrupted by an ancient evil trapped inside a nōmen mask.",
-                    "To imprison it again, he must recover lost relics, fight through corrupted castle creatures and perform a final ritual to restore the natural order.",
-                    "My work focused on combat mechanics, parry and defense, dismemberment and impact feedback."
+                    "At New Rites Games, I contributed to the design and programming of the combat system. My work covered attack timing, parries, enemy reactions and dismemberment.",
+                    "With a fixed camera, a fight can take place far from the viewer. I added visual and audio cues to help players tell when a hit landed or a block succeeded.",
+                    "The game follows Kento Kozuki as he returns to his family castle after the war. He must recover lost relics and perform a ritual to seal an ancient evil inside a nōmen mask."
                 ],
                 contribution: [
                     "Combat system design",
@@ -1107,34 +1129,30 @@ const database = {
             },
             sections: [
                 {
-                    title: "Combat system",
-                    paragraphs: [
-                        "Worked on the core combat system, from attack timing to hit response and move flow.",
-                        "Focus was on mechanics that keep the fight feeling precise and engaging."
-                    ],
-                    image: "combatSystem.gif"
-                },
-                {
                     title: "Parry and defense",
                     paragraphs: [
-                        "Implemented systems that reward good timing and defensive decisions.",
-                        "This gives players more control and makes encounters about strategy as well as offense."
+                        "I implemented blocking and parrying so players could time their defense around an enemy’s attack. The clip shows the incoming swing and the feedback when the player responds."
                     ],
                     image: "defenseNohmen.gif"
                 },
                 {
+                    title: "Combat system",
+                    paragraphs: [
+                        "I worked on attack timing, the transition between moves and how enemies react when a hit connects."
+                    ],
+                    image: "combatSystem.gif"
+                },
+                {
                     title: "Dismemberment system",
                     paragraphs: [
-                        "Added a dismemberment system that changes enemy reactions after strong hits.",
-                        "This mechanic reinforces combat impact and makes each successful strike feel meaningful."
+                        "I implemented a dismemberment system that changes how enemies react to heavy hits."
                     ],
                     image: "dismember.gif"
                 },
                 {
                     title: "Action feedback",
                     paragraphs: [
-                        "Added visual and audio cues to make every hit, block and enemy reaction more informative.",
-                        "This includes dismemberment effects, weapon trails and impact responses to support the combat system."
+                        "I added trails to show the path of a swing and paired impact effects with sound to distinguish hits from blocks."
                     ],
                     image: "feedBack.gif"
                 }

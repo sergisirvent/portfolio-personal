@@ -5,128 +5,159 @@
     { id: 'LT', title: 'Lasered Toad', language: 'Portal 2 · Level design', image: 'miniaturaportal.jpg', filter: 'prototype legacy games', route: 'works/work_LT.html' },
     { id: 'SUDOKU', title: 'Sudoku solver', language: 'Unity · Wave Function Collapse', image: 'sudokuMini.jpg', filter: 'prototype legacy', route: 'works/work_Sudoku.html' }
   ];
-  const previewGifs = {
-    MENTAT: 'mentat_editor.gif', NOHMEN: 'combatSystem.gif', MN: 'MovieNinja_game.gif', UEP: 'UEP_dynamic_minimap.gif',
-    CM: 'CM_generation_modes.gif', IT: 'PathGif.gif', Jetpac: 'assemblyGifJet.gif', MC: 'shootingMC.gif',
-    TLOA: 'sonarGifTLOA.gif', CG: 'tutorialGifCG.gif', SM: 'actionGifSM.gif', RD: 'RD_enemies.gif',
-    CHESS: 'CH_Enemies.gif', JIMBO: 'JIM_Persp.gif', IAP: 'IAE_E1.gif', IAT: 'mapGeneration.gif', asteroids: 'singleGif.gif'
-  };
 
-  function getDatabase() {
-    try { return typeof database !== 'undefined' ? database : null; } catch (error) { return null; }
-  }
-  function getMedia(name) {
-    return (window.PortfolioMedia && window.PortfolioMedia[`assets/gif/${name}`]) || null;
-  }
+  const number = value => String(value).padStart(2, '0');
+  const previewImage = (item, playing) => `assets/previews/${item.featured.preview}-${playing ? 'preview' : 'poster'}.webp`;
 
   function catalog() {
-    const data = getDatabase();
-    const gameIds = new Set(['RD', 'JIMBO', 'COM', 'MN', 'NOHMEN', 'YNK', 'asteroids', 'CHESS', 'IT', 'Jetpac', 'MC', 'TLOA', 'CG', 'SM']);
-    const source = (data && data.home && data.home.items) || [];
-    const seen = new Set();
-    const current = source.filter(item => {
-      if (seen.has(item.id)) return false;
-      seen.add(item.id);
-      return true;
-    }).map(item => ({ ...item, route: `work.html?id=${encodeURIComponent(item.id)}`, filter: `${(item.filter || '').replace('protoype', 'prototype')}${gameIds.has(item.id) ? ' games' : ''}`.trim() }));
-    return current.concat(legacyProjects);
+    return database.home.items.map(item => ({
+      ...item,
+      route: `work.html?id=${encodeURIComponent(item.id)}`,
+      filter: item.featured ? `mainProjects ${item.filter}` : item.filter
+    })).concat(legacyProjects);
   }
 
-  function imagePath(name) { return `assets/img/${name}`; }
-  function posterPath(name) { if (!name) return ''; if (!/\.gif$/i.test(name)) return imagePath(name); const entry = getMedia(name); return entry?.poster || `assets/previews/${name.replace(/\.gif$/i, '')}-poster.webp`; }
-  function animatedPath(name) { if (!name) return ''; const entry = getMedia(name); return entry?.preview || `assets/gif/${name}`; }
-  function routePath(item) { return item.route; }
-  function categoryList(items) {
-    const labels = [{ key: '*', label: 'All' }, { key: 'mainProjects', label: 'Main projects' }, { key: 'games', label: 'Games' }, { key: 'prototype', label: 'Prototypes' }, { key: 'developing', label: 'In progress' }];
-    return labels.filter(label => label.key === '*' || items.some(item => item.filter.split(' ').includes(label.key)));
+  function mountFeatured(app, catalogItems) {
+    const items = catalogItems.filter(item => item.featured);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reducedMotion.matches;
+    let selected = 0;
+
+    app.innerHTML = `
+      <div class="featured-heading">
+        <h2 id="featured-heading">Featured projects</h2>
+        <a href="works.html">All ${catalogItems.length} projects ↗</a>
+      </div>
+      <div class="selection">
+        <div class="selection__index" id="selection-index" role="group" aria-label="Project previews">
+          ${items.map((item, index) => `
+            <div class="selection__entry">
+              <button type="button" class="selection__row" data-index="${index}" aria-controls="selection-stage">
+                <span class="selection__number">${number(index + 1)}</span>
+                <span><span class="selection__title">${item.title}</span><span class="selection__role">${item.featured.role}</span></span>
+              </button>
+              <a href="${item.route}" aria-label="Open ${item.title}">↗</a>
+            </div>`).join('')}
+        </div>
+        <article class="selection__stage" id="selection-stage" aria-labelledby="selection-heading">
+          <div class="selection__visual">
+            <a class="selection__image-link" aria-labelledby="selection-heading"><img class="selection__media" alt="" fetchpriority="high"></a>
+            <button type="button" class="icon-button selection__motion" id="selection-motion"></button>
+          </div>
+          <div class="selection__overlay">
+            <div aria-live="polite" aria-atomic="true">
+              <div class="selection__meta"><span id="selection-tech"></span><span id="selection-position"></span></div>
+              <h3 id="selection-heading"></h3>
+              <p id="selection-description"></p>
+            </div>
+            <div class="selection__actions">
+              <a class="button button--primary" id="selection-open">View project ↗</a>
+              <div class="preview-controls">
+                <button class="icon-button" type="button" id="selection-prev" aria-label="Previous featured project">←</button>
+                <button class="icon-button" type="button" id="selection-next" aria-label="Next featured project">→</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>`;
+
+    const stage = app.querySelector('#selection-stage');
+    const buttons = app.querySelectorAll('.selection__row');
+    const motion = stage.querySelector('#selection-motion');
+
+    function updateMedia() {
+      stage.querySelector('.selection__media').src = previewImage(items[selected], playing);
+      motion.setAttribute('aria-label', playing ? 'Show still image' : 'Play preview');
+      motion.classList.toggle('is-playing', playing);
+    }
+
+    function select(index) {
+      selected = (index + items.length) % items.length;
+      const item = items[selected];
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
+      stage.dataset.project = item.id;
+      stage.querySelector('#selection-heading').textContent = item.title;
+      stage.querySelector('#selection-description').textContent = item.featured.summary;
+      stage.querySelector('#selection-tech').textContent = item.language;
+      stage.querySelector('#selection-position').textContent = `${number(selected + 1)} / ${number(items.length)}`;
+      stage.querySelector('#selection-open').href = item.route;
+      stage.querySelector('.selection__image-link').href = item.route;
+      updateMedia();
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        select(index);
+        if (window.matchMedia('(max-width: 800px)').matches) {
+          stage.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+      button.addEventListener('keydown', event => {
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        select(index + (event.key === 'ArrowDown' ? 1 : -1));
+        buttons[selected].focus();
+      });
+    });
+    stage.querySelector('#selection-prev').addEventListener('click', () => select(selected - 1));
+    stage.querySelector('#selection-next').addEventListener('click', () => select(selected + 1));
+    motion.addEventListener('click', () => { playing = !playing; updateMedia(); });
+    reducedMotion.addEventListener('change', () => { playing = !reducedMotion.matches; updateMedia(); });
+    select(0);
   }
 
   function renderCard(item, index) {
-    return `<a class="catalog-card" href="${routePath(item)}" data-filter="${item.filter}" data-id="${item.id}">
-      <img class="catalog-card__image" src="${imagePath(item.image)}" alt="${item.title} preview" loading="lazy" decoding="async">
-      <div class="catalog-card__content"><span class="catalog-card__num">${String(index + 1).padStart(2, '0')}</span><h3>${item.title}</h3><p>${item.language}</p><span class="catalog-card__route">Open project ↗</span></div>
+    return `<a class="catalog-card" href="${item.route}" data-filter="${item.filter}" data-id="${item.id}">
+      <img class="catalog-card__image" src="assets/img/${item.image}" alt="" loading="lazy" decoding="async">
+      <div class="catalog-card__content">
+        <span class="catalog-card__num">${number(index + 1)}${item.featured ? ' / ' + item.featured.role : ''}</span>
+        <h3>${item.title}</h3><p>${item.language}</p><span class="catalog-card__route">Open project ↗</span>
+      </div>
     </a>`;
   }
 
+  function mountCatalog(app, items) {
+    const categories = [
+      ['*', 'All'], ['mainProjects', 'Featured'], ['games', 'Games'], ['tools', 'Engines & tools'],
+      ['apps', 'Apps'], ['prototype', 'Prototypes'], ['developing', 'In progress']
+    ];
+    app.innerHTML = `<section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="catalog-heading">
+        <h1 id="catalog-heading">Projects</h1>
+        <div class="filters" id="portfolio-filters" role="group" aria-label="Filter projects">
+          ${categories.map(([key, label]) => `<button class="filter-button" type="button" data-filter="${key}">${label}</button>`).join('')}
+        </div>
+      </div>
+      <p id="catalog-announcement" class="mono-label" aria-live="polite"></p>
+      <div id="catalog-grid"></div>
+    </section>`;
+    const buttons = app.querySelectorAll('.filter-button');
+    function render(filter) {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+      const visible = items.filter(item => filter === '*' || item.filter.split(' ').includes(filter));
+      const featured = visible.filter(item => item.featured);
+      const groups = [
+        ['Featured projects', featured],
+        [featured.length ? 'More projects' : 'Projects', visible.filter(item => !item.featured)]
+      ];
+      app.querySelector('#catalog-announcement').textContent = `${visible.length} project${visible.length === 1 ? '' : 's'} shown`;
+      app.querySelector('#catalog-grid').innerHTML = groups.filter(([, group]) => group.length).map(([label, group]) => `
+        <section class="catalog-group">
+          <h2>${label}</h2>
+          <div class="catalog-grid">${group.map(item => renderCard(item, items.indexOf(item))).join('')}</div>
+        </section>`).join('');
+    }
+    buttons.forEach(button => button.addEventListener('click', () => render(button.dataset.filter)));
+    render('*');
+  }
+
   function mount(app) {
-    const items = catalog();
-    const isHome = app.dataset.page === 'home';
-    let activeFilter = '*';
-    let selected = 0;
-    let stage;
-    let announcement;
-
-    app.innerHTML = `${isHome ? `<section class="selection" aria-labelledby="selection-heading">
-      <div class="selection__index" id="selection-index" role="list" aria-label="Project selection"></div>
-      <div class="selection__stage" id="selection-stage"><img class="selection__media" alt="" decoding="async"><div class="selection__overlay"><span class="eyebrow">Selected project</span><h2 id="selection-heading"></h2><p id="selection-description"></p><div class="selection__meta"><span id="selection-tech"></span><span id="selection-position"></span></div><div class="inline-actions" style="margin-top:1rem"><a class="button button--primary" id="selection-open" href="#">Open project</a><div class="preview-controls"><button class="icon-button" type="button" id="selection-prev" aria-label="Previous project">←</button><button class="icon-button" type="button" id="selection-next" aria-label="Next project">→</button></div></div></div></div>
-    </section>` : ''}<section class="catalog-section" aria-labelledby="catalog-heading"><div class="catalog-heading"><div><span class="eyebrow">${isHome ? 'Project index' : 'Selected work'}</span><h2 id="catalog-heading">Projects</h2></div><div class="filters" id="portfolio-filters" aria-label="Filter projects"></div></div><p id="catalog-announcement" class="mono-label" aria-live="polite"></p><div class="catalog-grid" id="catalog-grid"></div></section>`;
-    stage = app.querySelector('#selection-stage');
-    announcement = app.querySelector('#catalog-announcement');
-
-    function visibleItems() { return activeFilter === '*' ? items : items.filter(item => item.filter.split(' ').includes(activeFilter)); }
-    function renderFilters() {
-      const filters = app.querySelector('#portfolio-filters');
-      filters.innerHTML = categoryList(items).map((filter, index) => `<button class="filter-button" type="button" data-filter="${filter.key}" aria-pressed="${index === 0}">${filter.label}</button>`).join('');
-      filters.addEventListener('click', event => {
-        const button = event.target.closest('[data-filter]');
-        if (!button) return;
-        activeFilter = button.dataset.filter;
-        filters.querySelectorAll('.filter-button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-        const visible = visibleItems();
-        selected = Math.max(0, items.indexOf(visible[0]));
-        renderGrid();
-        if (isHome) renderSelection();
-      });
-    }
-    function renderGrid() {
-      const visible = visibleItems();
-      app.querySelector('#catalog-grid').innerHTML = visible.map(item => renderCard(item, items.indexOf(item))).join('');
-      announcement.textContent = `${visible.length} project${visible.length === 1 ? '' : 's'} shown`;
-    }
-    function renderIndex() {
-      const index = app.querySelector('#selection-index');
-      index.innerHTML = visibleItems().map((item) => {
-        const sourceIndex = items.indexOf(item);
-        return `<button type="button" class="selection__row" aria-pressed="${sourceIndex === selected}" data-index="${sourceIndex}"><span class="selection__number">${String(sourceIndex + 1).padStart(2, '0')}</span><span class="selection__title">${item.title}</span><span class="selection__tech">${item.language}</span></button>`;
-      }).join('');
-      index.querySelectorAll('[data-index]').forEach(button => {
-        button.addEventListener('click', () => { selected = Number(button.dataset.index); renderSelection(true); if (window.matchMedia('(max-width: 800px)').matches) stage.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
-        button.addEventListener('keydown', event => {
-          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-          event.preventDefault();
-          const visible = visibleItems();
-          const current = visible.findIndex(item => items.indexOf(item) === Number(button.dataset.index));
-          const next = visible[(current + (event.key === 'ArrowDown' ? 1 : -1) + visible.length) % visible.length];
-          selected = items.indexOf(next); renderSelection(true);
-        });
-      });
-    }
-    function renderSelection(restoreFocus = false) {
-      const item = items[selected] || items[0];
-      const data = getDatabase();
-      const detail = (data && data.works || []).find(work => work.id === item.id);
-      const media = stage.querySelector('.selection__media');
-      stage.dataset.project = item.id;
-      media.src = previewGifs[item.id] ? animatedPath(previewGifs[item.id]) : imagePath(item.image);
-      media.alt = `${item.title} preview`;
-      stage.querySelector('#selection-heading').textContent = item.title;
-      stage.querySelector('#selection-description').textContent = detail ? detail.head.description : 'A project from the portfolio archive.';
-      stage.querySelector('#selection-tech').textContent = item.language;
-      stage.querySelector('#selection-position').textContent = `${String(selected + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-      stage.querySelector('#selection-open').href = routePath(item);
-      renderIndex();
-      if (restoreFocus) app.querySelector(`.selection__row[data-index="${selected}"]`)?.focus();
-    }
-    if (isHome) {
-      app.querySelector('#selection-prev').addEventListener('click', () => { const visible = visibleItems(); const pos = visible.findIndex(item => items.indexOf(item) === selected); selected = items.indexOf(visible[(pos - 1 + visible.length) % visible.length]); renderSelection(); });
-      app.querySelector('#selection-next').addEventListener('click', () => { const visible = visibleItems(); const pos = visible.findIndex(item => items.indexOf(item) === selected); selected = items.indexOf(visible[(pos + 1) % visible.length]); renderSelection(); });
-    }
-    renderFilters(); renderGrid(); if (isHome) renderSelection();
+    if (app.dataset.page === 'home') mountFeatured(app, catalog());
+    else mountCatalog(app, catalog());
   }
 
   window.Portfolio = { catalog, mount };
-  document.addEventListener('DOMContentLoaded', async () => {
-    try { window.PortfolioMedia = await fetch('assets/media-index.json').then(response => response.ok ? response.json() : {}); } catch (error) { window.PortfolioMedia = {}; }
+  document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-portfolio-app]').forEach(mount);
   });
 })();

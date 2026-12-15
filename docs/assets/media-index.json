@@ -131,9 +131,10 @@
   },
   "assets/gif/defenseNohmen.gif": {
     "poster": "assets/previews/defenseNohmen-poster.webp",
-    "width": 800,
-    "height": 449,
-    "durationMs": 2530
+    "width": 720,
+    "height": 404,
+    "durationMs": 2530,
+    "preview": "assets/previews/defenseNohmen-preview.webp"
   },
   "assets/gif/dismember.gif": {
     "poster": "assets/previews/dismember-poster.webp",

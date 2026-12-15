@@ -15,7 +15,7 @@ vm.createContext(context);
 vm.runInContext(`${databaseSource}; globalThis.__database = database;`, context);
 const database = context.__database;
 const uniqueHome = new Set(database.home.items.map(item => item.id));
-check(database.home.items.length === 23, `Expected 23 source home rows, found ${database.home.items.length}`);
+check(database.home.items.length === uniqueHome.size, 'Duplicate catalog project IDs');
 check(uniqueHome.size === 22, `Expected 22 unique home IDs, found ${uniqueHome.size}`);
 check(database.works.length === uniqueHome.size, 'Catalog and detail counts differ');
 for (const id of uniqueHome) check(database.works.filter(work => work.id === id).length === 1, `Expected one detail entry for ${id}`);
@@ -40,8 +40,26 @@ for (const file of ['assets/js/database.js', 'assets/js/portfolio.js', 'assets/j
   catch { failures.push(`JavaScript syntax failed: ${file}`); }
 }
 
-const previewNames = [...fs.readFileSync(path.join(docs, 'assets/js/portfolio.js'), 'utf8').matchAll(/: '([^']+\.gif)'/g)].map(match => match[1]);
-for (const name of previewNames) { check(exists(`assets/gif/${name}`), `Missing preview GIF: ${name}`); check(exists(`assets/previews/${name.replace(/\.gif$/, '')}-poster.webp`), `Missing preview poster: ${name}`); }
+context.window = {};
+context.document = { addEventListener() {} };
+vm.runInContext(fs.readFileSync(path.join(docs, 'assets/js/portfolio.js'), 'utf8'), context);
+const catalog = context.window.Portfolio.catalog();
+const featured = catalog.filter(item => item.featured);
+const expectedOrder = 'NOHMEN,MENTAT,FPSNET,UEP,MEMORISLAND,MN';
+check(featured.map(item => item.id).join() === expectedOrder, 'Unexpected featured project selection');
+check(catalog.slice(0, featured.length).map(item => item.id).join() === expectedOrder, 'Featured projects must lead the catalog');
+check(catalog.length === uniqueHome.size + 2, 'Expected both legacy projects in the catalog');
+for (const item of catalog) {
+  check(item.filter.split(' ').includes('mainProjects') === Boolean(item.featured), `Featured filter mismatch: ${item.id}`);
+  check(exists(item.route.split('?')[0]), `Missing project route: ${item.route}`);
+}
+for (const { id, featured: { role, summary, preview } } of featured) {
+  check(role && summary, `Missing featured copy for ${id}`);
+  for (const suffix of ['poster', 'preview']) {
+    check(exists(`assets/previews/${preview}-${suffix}.webp`), `Missing ${suffix} for ${id}`);
+  }
+}
+check(exists('pdf/CV-2026-SergiSirvent.pdf'), 'Missing CV linked from the home page');
 check(exists('assets/media-index.json'), 'Missing media manifest');
 for (const route of ['index.html', 'works.html', 'work.html', 'about.html', 'contact.html', 'services.html', 'testIngles.html', 'works/work_LT.html', 'works/work_Sudoku.html']) check(exists(route), `Missing route: ${route}`);
 const lasered = fs.readFileSync(path.join(docs, 'works/work_LT.html'), 'utf8');

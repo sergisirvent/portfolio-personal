@@ -2,17 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sergi Sirvent — Game &amp; Software Developer</title>
-  <meta name="description" content="Portfolio of Sergi Sirvent, game and software developer.">
-  <link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/css/style.css?v=20260911-final1"><link rel="stylesheet" href="assets/css/redesign.css?v=20261215-3">
+  <title>Sergi Sirvent — Gameplay &amp; Game Systems Programmer</title>
+  <meta name="description" content="Sergi Sirvent’s game programming portfolio. Explore Unreal Engine combat, a C++ graphics engine, multiplayer networking and Unity games.">
+  <link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/css/style.css?v=20260911-final1"><link rel="stylesheet" href="assets/css/redesign.css?v=20261215-5">
 </head>
 <body class="portfolio-site">
   <navbar-component page="home" base="./"></navbar-component>
-  <main id="main" class="portfolio-main">
-    <section class="home-intro" aria-labelledby="intro-title"><div><span class="eyebrow">Portfolio / 2026</span><h1 id="intro-title">Game &amp; software developer</h1></div><div class="home-intro__copy"><p>I build games, tools and systems across C++, Unreal, Unity and mobile platforms. Browse the work by name, then open the detail behind each project.</p><div class="inline-actions"><a class="button button--primary" href="#projects">Browse projects</a><a class="button button--quiet" href="about.html">About me</a></div></div></section>
-    <div id="projects"><div id="portfolio-app" data-portfolio-app data-page="home"></div></div>
+  <main id="main" class="portfolio-main portfolio-projects">
+    <section class="home-intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Gameplay <span>&amp;</span><br>Game Systems<br>Programmer</h1>
+      <div class="home-intro__copy">
+        <span class="eyebrow location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Coventry, UK
+        </span>
+        <p>I’m Sergi Sirvent. I’ve programmed combat in Unreal Engine and built a 3D engine in C++. I’m studying at Coventry University and looking for junior or graduate roles.</p>
+        <div class="inline-actions">
+          <a class="button button--primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+          <a class="button" href="pdf/CV-2026-SergiSirvent.pdf" download>Download CV <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4"/></svg></a>
+          <a class="button button--quiet" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="featured-heading">
+      <div id="portfolio-app" data-portfolio-app data-page="home"></div>
+    </section>
   </main>
   <footer-component base="./"></footer-component>
-  <script src="assets/js/database.js?v=20261215-3"></script><script src="assets/js/portfolio.js?v=20261215"></script><script src="components/navbar.js?v=20260911-final1"></script><script src="components/footer.js?v=20260911-final1"></script>
+  <script src="assets/js/database.js?v=20261215-5"></script><script src="assets/js/portfolio.js?v=20261215-5"></script><script src="components/navbar.js?v=20260911-final1"></script><script src="components/footer.js?v=20260911-final1"></script>
 </body>
 </html>
