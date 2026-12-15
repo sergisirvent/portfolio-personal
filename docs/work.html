@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project — Sergi Sirvent</title><meta name="description" content="Project detail from Sergi Sirvent's portfolio."><link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/css/style.css?v=20260911-final1"><link rel="stylesheet" href="assets/css/redesign.css?v=20260912-autoloop1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project — Sergi Sirvent</title><meta name="description" content="Project detail from Sergi Sirvent's portfolio."><link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/css/style.css?v=20260911-final1"><link rel="stylesheet" href="assets/css/redesign.css?v=20261215-3"></head>
 <body class="portfolio-site">
   <navbar-component base="./"></navbar-component>
   <main id="main" class="portfolio-main"><work-component></work-component></main>
   <footer-component base="./"></footer-component>
-  <script src="assets/js/database.js?v=20260911-final1"></script><script src="assets/js/portfolio.js?v=20260912-autoloop1"></script><script src="components/navbar.js?v=20260911-final1"></script><script src="components/work.js?v=20260912-autoloop1"></script><script src="components/footer.js?v=20260911-final1"></script>
+  <script src="assets/js/database.js?v=20261215-3"></script><script src="assets/js/portfolio.js?v=20261215"></script><script src="components/navbar.js?v=20260911-final1"></script><script src="components/work.js?v=20261215-3"></script><script src="components/footer.js?v=20260911-final1"></script>
   <script>document.addEventListener('DOMContentLoaded', function () { const id = new URLSearchParams(location.search).get('id'); const work = (typeof database !== 'undefined' ? database.works : []).find(item => item.id === id); const component = document.querySelector('work-component'); if (work) component.setAttribute('work', JSON.stringify(work)); else component.renderError(); });</script>
 </body>
 </html>

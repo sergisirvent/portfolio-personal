@@ -9,6 +9,20 @@ const database = {
                 filter: "mainProjects"
             },
             {
+                id: "MEMORISLAND",
+                title: "MemorIsland",
+                language: "Unity 6 · C# · Mobile",
+                image: "memorisland-card.webp",
+                filter: "mainProjects games prototype"
+            },
+            {
+                id: "FPSNET",
+                title: "Networked FPS",
+                language: "Unity 6 · C# · TCP/UDP",
+                image: "fps-networking-card.webp",
+                filter: "mainProjects games prototype"
+            },
+            {
                 id: "RD",
                 title: "Railgun Defender: AEGIS",
                 language: "Unity",
@@ -151,6 +165,132 @@ const database = {
         ]
     },
     works: [
+        {
+            id: "MEMORISLAND",
+            head: {
+                title: "MemorIsland",
+                description: "Sail past an island, memorise its terrain and paint the map from memory in this mobile puzzle game."
+            },
+            body: {
+                image: "memorisland.webp",
+                title: "Individual academic project",
+                technology: "Unity 6 · C# · Mobile",
+                content: [
+                    "I built MemorIsland around a choice you make before you even see the island. A faster boat earns more points for each correct tile, but gives you less time to study the coast.",
+                    "Back at the cartographer’s house, you get a blank map with the same outline. Was that patch of grass beside the rocks, or one tile further south? Pick a terrain from the palette and tap each hexagon to fill it in."
+                ],
+                contribution: [
+                    "Island generation and tile pooling",
+                    "Touch controls and map validation",
+                    "Scoring and Unity Gaming Services leaderboards",
+                    "English and Spanish localisation"
+                ]
+            },
+            sections: [
+                {
+                    title: "Building the islands",
+                    paragraphs: [
+                        "I stored 15 island shapes as sets of hex coordinates in Unity ScriptableObjects. Each trip picks a shape for the selected difficulty and randomly assigns terrain to its tiles.",
+                        "Easy islands have seven tiles and two terrain types. Medium adds two tiles and a third terrain. Hard takes the board to eleven tiles and four terrain types. I reuse tile objects between trips through an object pool."
+                    ],
+                    image: "memorisland-islands.gif",
+                    still: "memorisland-islands.webp",
+                    alt: "An island made of hexagonal sand, grass and rock tiles."
+                },
+                {
+                    title: "Checking the map",
+                    paragraphs: [
+                        "I use the same coordinates for the island and the blank map, so each painted tile has a matching tile in the original. Once the map is full, holding the solve button starts the reveal.",
+                        "The game checks each tile in turn, using animation, sound and vibration to show the result. In Story Mode, a perfect match unlocks the island and saves it to the player’s collection."
+                    ],
+                    image: "memorisland-story.gif",
+                    still: "memorisland-story.webp",
+                    alt: "The player fills in the island map using a palette of terrain tiles."
+                },
+                {
+                    title: "Speed or accuracy?",
+                    paragraphs: [
+                        "In Scored Mode, players have six islands to set a high score. A correct tile earns 10 points at normal speed, 12 at fast speed and 14 at the fastest setting. A mistake costs 10 points at any speed.",
+                        "I added a separate time bonus for painting the map quickly. The round breakdown shows how much each decision was worth before the next trip."
+                    ],
+                    image: "memorisland-scored.gif",
+                    still: "memorisland-scored.webp",
+                    alt: "Scored Mode challenges the player to recreate islands against the clock."
+                }
+            ]
+        },
+        {
+            id: "FPSNET",
+            head: {
+                title: "Networked FPS",
+                description: "A multiplayer Unity prototype with a custom C# server. I tested how two clients stay in sync when packets arrive late or go missing."
+            },
+            body: {
+                image: "fps-networking.webp",
+                title: "Individual academic project",
+                technology: "Unity 6 · C# · .NET 8 · SQLite",
+                content: [
+                    "What happens when two players reach the same health pickup at once? Both clients may still see it, but only one player should get the health. I built a standalone C# server to resolve events like this and keep both views of the match consistent.",
+                    "I wrote the networking layer with C# sockets. TCP carries account requests, player IDs and respawn notices. UDP carries frequent updates such as position and rotation. The server stores player statistics in SQLite so they persist between sessions.",
+                    "I also reviewed which decisions depend on client reports. The prototype flags unusual movement and accuracy for review. A limitation I identified was that the server still relies on clients to report damage."
+                ],
+                contribution: [
+                    "Unity client and .NET server",
+                    "TCP and UDP messaging",
+                    "Remote player prediction",
+                    "SQLite accounts and statistics",
+                    "Python network simulation and tests"
+                ]
+            },
+            sections: [
+                {
+                    title: "Two views of one match",
+                    paragraphs: [
+                        "The two views show the same moment on separate Unity clients. As the second player moves across the arena, the first client has to draw that movement between network updates.",
+                        "Each client sends its position and rotation every 50 ms. I used dead reckoning to predict remote movement for up to another 50 ms, then blended the position and rotation towards the latest estimate."
+                    ],
+                    image: "fps-movement.gif",
+                    still: "fps-movement.webp",
+                    alt: "Two Unity clients show the same players moving through the arena from opposite viewpoints."
+                },
+                {
+                    title: "One pickup, one player",
+                    paragraphs: [
+                        "The player steps onto the pad and goes from 75 to 100 health. The server grants the pickup once and starts a five-second cooldown shared by both players.",
+                        "A client could miss the UDP message that hides the pickup. To let it catch up, the server sends the current availability of every pickup again every half second."
+                    ],
+                    image: "fps-pickup.gif",
+                    still: "fps-pickup.webp",
+                    alt: "A player approaches a green health pickup in the arena."
+                },
+                {
+                    title: "Respawning in sync",
+                    paragraphs: [
+                        "When one player dies, the server notifies both clients over TCP. Three seconds later, it broadcasts the respawn notice and Unity picks a spawn point. The other player can see the updated score while the match continues.",
+                        "I included a life counter in movement updates so a delayed packet from the previous life cannot move a player back to the wrong position. The client also clears its movement prediction when the player respawns."
+                    ],
+                    image: "fps-respawn.gif",
+                    still: "fps-respawn.webp",
+                    alt: "One client shows the respawn screen while the other remains in the match."
+                },
+                {
+                    title: "Testing packet loss",
+                    paragraphs: [
+                        "I ran two automated clients on one machine through a Python proxy. After a local baseline, I added 50–150 ms of random delay in each direction and repeated the test with a 5% chance of dropping each UDP packet.",
+                        "In all three runs, only one player received health and both clients received the respawn notice. I measured how long it took both clients to register the pickup as unavailable and then available again, with one run per condition."
+                    ],
+                    table: {
+                        caption: "Time from request until both clients updated",
+                        headers: ["Network conditions", "Hidden", "Available again"],
+                        rows: [
+                            ["Local", "15 ms", "5.00 s"],
+                            ["Delay", "203 ms", "5.20 s"],
+                            ["Delay + 5% UDP loss", "188 ms", "5.22 s"]
+                        ]
+                    }
+                }
+            ]
+        },
         {
             id: "asteroids",
             head: {

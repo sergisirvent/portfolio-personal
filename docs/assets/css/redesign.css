@@ -15,7 +15,6 @@ body.portfolio-site {
   background: var(--ink);
   color: var(--paper);
   font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
-  min-width: 320px;
   overflow-x: hidden;
 }
 
@@ -115,6 +114,12 @@ body.portfolio-site {
 .portfolio-site .chapter:nth-of-type(odd) .chapter__media { order: 2; }
 .portfolio-site .chapter__media { position: relative; width: 100%; overflow: hidden; background: var(--ink); }
 .portfolio-site .chapter__media img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; }
+.portfolio-site .chapter__table { width: 100%; border-collapse: collapse; font-size: clamp(.85rem, 1.3vw, 1.1rem); text-align: right; font-variant-numeric: tabular-nums; }
+.portfolio-site .chapter__table caption { padding: 1.2rem .8rem; color: var(--red-soft); font-weight: 700; text-align: left; }
+.portfolio-site .chapter__table :is(th, td) { padding: 1rem clamp(.35rem, 1vw, .8rem); border-top: 1px solid var(--line); }
+.portfolio-site .chapter__table th:first-child { text-align: left; }
+.portfolio-site .chapter__table thead { color: var(--muted); }
+.portfolio-site .chapter__table td { white-space: nowrap; }
 .portfolio-site .chapter h3 { margin: 0 0 .7rem; font-size: clamp(1.8rem, 4vw, 3.8rem); line-height: .88; }
 .portfolio-site .chapter p { max-width: 32rem; }
 .portfolio-site .chapter__num { color: var(--red-soft); font: .82rem SFMono-Regular, Consolas, monospace; }
@@ -179,6 +184,19 @@ body.portfolio-site {
   .portfolio-site .skill-list { grid-template-columns: 1fr; }
   .portfolio-site .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-site .detail-hero h1, .portfolio-site .editorial h1 { font-size: clamp(3.1rem, 17vw, 6rem); }
+}
+
+/* Size longer names to their column without splitting words. */
+.portfolio-site :is([data-project="MEMORISLAND"], [data-project="FPSNET"]) :is(.detail-hero > div, .selection__overlay) { container-type: inline-size; }
+.portfolio-site :is([data-project="MEMORISLAND"], [data-project="FPSNET"]) :is(.detail-hero h1, .selection__overlay h2) { max-width: none; font-size: min(16cqi, 6.6rem); }
+.portfolio-site [data-project="FPSNET"] .selection__overlay h2 { font-size: min(12.5cqi, 5.5rem); }
+@media (min-width: 801px) {
+  .portfolio-site .selection__stage[data-project="FPSNET"]::after { background: linear-gradient(0deg, var(--ink), rgba(9, 10, 12, .68) 40%, transparent 78%); }
+}
+
+@media (max-width: 800px) {
+  .portfolio-site .selection__stage:is([data-project="MEMORISLAND"], [data-project="FPSNET"]) { padding-top: 0; overflow: hidden; }
+  .portfolio-site :is([data-project="MEMORISLAND"], [data-project="FPSNET"]) .selection__media { position: relative; display: block; height: auto; aspect-ratio: 5 / 3; object-position: center top; }
 }
 
 @media (prefers-reduced-motion: reduce) {

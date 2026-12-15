@@ -106,6 +106,7 @@
       const data = getDatabase();
       const detail = (data && data.works || []).find(work => work.id === item.id);
       const media = stage.querySelector('.selection__media');
+      stage.dataset.project = item.id;
       media.src = previewGifs[item.id] ? animatedPath(previewGifs[item.id]) : imagePath(item.image);
       media.alt = `${item.title} preview`;
       stage.querySelector('#selection-heading').textContent = item.title;

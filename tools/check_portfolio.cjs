@@ -15,15 +15,24 @@ vm.createContext(context);
 vm.runInContext(`${databaseSource}; globalThis.__database = database;`, context);
 const database = context.__database;
 const uniqueHome = new Set(database.home.items.map(item => item.id));
-check(database.home.items.length === 21, `Expected 21 source home rows, found ${database.home.items.length}`);
-check(uniqueHome.size === 20, `Expected 20 unique home IDs, found ${uniqueHome.size}`);
-check(database.works.length === 20, `Expected 20 detail entries, found ${database.works.length}`);
+check(database.home.items.length === 23, `Expected 23 source home rows, found ${database.home.items.length}`);
+check(uniqueHome.size === 22, `Expected 22 unique home IDs, found ${uniqueHome.size}`);
+check(database.works.length === uniqueHome.size, 'Catalog and detail counts differ');
+for (const id of uniqueHome) check(database.works.filter(work => work.id === id).length === 1, `Expected one detail entry for ${id}`);
 check(database.works.find(item => item.id === 'NOHMEN')?.body.technology.includes('Unreal Engine · C++'), 'Nohmen technology is not Unreal Engine · C++');
 
 for (const item of database.home.items) check(exists(`assets/img/${item.image}`), `Missing home image: ${item.image}`);
 for (const work of database.works) {
   check(exists(`assets/img/${work.body.image}`), `Missing detail image for ${work.id}: ${work.body.image}`);
-  for (const section of work.sections || []) check(exists(`assets/gif/${section.image}`), `Missing section image for ${work.id}: ${section.image}`);
+  for (const section of work.sections || []) {
+    if (section.table) {
+      const { caption, headers, rows } = section.table;
+      check(caption && headers?.length && rows?.length && rows.every(row => row.length === headers.length), `Invalid table for ${work.id}: ${section.title}`);
+      continue;
+    }
+    check(exists(`assets/gif/${section.image}`), `Missing section image for ${work.id}: ${section.image}`);
+    if (section.still) check(exists(`assets/gif/${section.still}`), `Missing still for ${work.id}: ${section.still}`);
+  }
 }
 
 for (const file of ['assets/js/database.js', 'assets/js/portfolio.js', 'assets/js/contact.js', 'components/navbar.js', 'components/footer.js', 'components/work.js']) {
